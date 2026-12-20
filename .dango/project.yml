@@ -1,0 +1,32 @@
+project:
+  name: Singapore Business Pulse
+  id: 79461d86a22942a0b264ca1ffe44159b
+  dango_version: 1.0.15
+  created: '2026-12-20T02:23:47.045294'
+  created_by: Unknown
+  purpose: Which industries in Singapore are getting easier or harder to do business in
+  stakeholders: []
+platform:
+  duckdb_path: ./data/warehouse.duckdb
+  dbt_project_dir: ./dbt
+  data_dir: ./data
+  port: 8810
+  metabase_port: 3010
+  dbt_docs_port: 8091
+  marimo_port: 7815
+  auto_sync: true
+  auto_dbt: true
+  debounce_seconds: 600
+  watch_patterns:
+  - '*.csv'
+  - '*.json'
+  - '*.jsonl'
+  - '*.ndjson'
+  - '*.parquet'
+  watch_directories:
+  - data/uploads
+  dbt_coalesce_seconds: 10
+  workers: null
+  min_free_disk_gb: 5.0
+auth:
+  enabled: true

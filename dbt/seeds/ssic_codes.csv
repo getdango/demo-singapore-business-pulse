@@ -1,0 +1,989 @@
+ssic_code,title,change_2025,meaning_changed
+01111,Growing of leafy and fruit vegetables (non-hydroponics),renamed,false
+01112,Growing of mushrooms (non-hydroponics),renamed,false
+01119,Growing of food crops (non-hydroponics) n.e.c.,redefined,true
+01120,Growing of leafy and fruit vegetables (hydroponics),no change,false
+01130,Growing of fruits and nuts (except legumes),renamed,false
+01141,Growing of orchids,no change,false
+01142,Growing of ornamental plants,no change,false
+01149,Growing of nursery products n.e.c.,no change,false
+01190,Growing of other crops,no change,false
+01410,Cattle and goat farms (for livestock and milk production),new,true
+01421,Rearing of poultry (except layer farms),redefined and renamed,true
+01422,Layer farms (chickens reared for eggs),renumbered,false
+01491,Dog breeding,no change,false
+01492,Bird breeding,no change,false
+01499,Other animal production n.e.c.,redefined,true
+01500,Growing of crops combined with animal production (mixed farming),no change,false
+01600,Agricultural and animal husbandry service activities (except veterinary activities),redefined and renamed,true
+02000,"Forestry, logging and related service activities",no change,false
+03101,"Ocean, coastal and kelong fishing",redefined and renamed,true
+03109,Fishing n.e.c.,redefined,true
+03201,Food fish farms and food fish hatcheries,redefined and renamed,true
+03202,Ornamental fish farms and ornamental fish hatcheries,redefined and renamed,true
+03209,Aquaculture n.e.c.,redefined and renamed,true
+08101,Stone quarrying,no change,false
+08102,Quarrying of sand and clay,no change,false
+08900,Other mining and quarrying,no change,false
+09001,Crude petroleum and natural gas production,no change,false
+09002,"Service activities incidental to oil and gas extraction (except surveying and engineering design and consultancy services supporting mining, oil and gas extraction and offshore exploration activities)",redefined and renamed,true
+10101,Slaughtering of livestock and poultry,no change,false
+10102,Manufacture of sausage,no change,false
+10103,"Preparing, canning and preserving of livestock and livestock products",redefined and renamed,true
+10104,"Preparing, canning and preserving of poultry and poultry products",redefined,true
+10109,Processing and preserving of meat and meat products n.e.c.,redefined,true
+10200,Processing and preserving of seafood,redefined,true
+10301,Manufacture of jams,renamed,false
+10302,Other canning and preserving of fruits and fruit juices,no change,false
+10303,Other canning and preserving of vegetables and vegetable juices,redefined and renamed,true
+10401,Manufacture of edible vegetable and animal oils and fats,redefined,true
+10402,Manufacture of inedible vegetable and animal oils and fats,no change,false
+10409,Manufacture of vegetable and animal oils and fats n.e.c.,no change,false
+10501,Manufacture of condensed and evaporated milk; pasteurising and bottling of fluid milk,renamed,false
+10502,Manufacture of milk powder,no change,false
+10503,Manufacture of ice-cream,no change,false
+10509,Manufacture of dairy products n.e.c.,renamed,false
+10611,Rice milling,no change,false
+10612,Wheat milling,no change,false
+10619,Manufacture of grain mill products n.e.c.,redefined,true
+10620,Manufacture of starches and starch products,no change,false
+10711,Manufacture of biscuits,redefined and renamed,true
+10712,"Manufacture of bread, cakes and confectionery (except frozen bakery products)",redefined and renamed,true
+10719,Manufacture of bakery products n.e.c.,redefined,true
+10720,Manufacture of sugar and sugar products,no change,false
+10731,Manufacture of cocoa and chocolate powder from beans,no change,false
+10732,Manufacture of chocolate and chocolate products,no change,false
+10733,Manufacture of non-chocolate confectionery,redefined and renamed,true
+10740,"Manufacture of macaroni, noodles, vermicelli and other related products",redefined,true
+10750,Manufacture of prepared meals and dishes,redefined and renamed,true
+10761,Manufacture of instant beverages,no change,false
+10762,Processing of coffee seeds,no change,false
+10763,Manufacture of coffee powder,no change,false
+10764,Manufacture of tea; processing of tea leaves,renamed,false
+10791,Manufacture of sauces,renamed,false
+10792,"Manufacture of soya bean products (except soy-based meat alternatives, sauce and milk)",redefined and renamed,true
+10793,Manufacture and processing of spices,renamed,false
+10794,"Manufacture of chips, crackers and other titbits (except biscuits and confectionery)",renamed,false
+10795,Manufacture of plant-based/microbial-fermented/cell-cultivated food products,new,true
+10799,Manufacture of other food products n.e.c. (except food chemicals and additives),redefined,true
+10800,Manufacture of prepared animal feeds,redefined and renamed,true
+11010,"Distilling, rectifying and blending of spirits; ethyl alcohol production from fermented materials",redefined and renamed,true
+11020,Manufacture of wines,no change,false
+11030,Manufacture of malt liquors and malt,redefined and renamed,true
+11041,Manufacture of soft drinks and mineral waters,redefined and renamed,true
+11042,"Manufacture of cordials, syrups and composite concentrates for beverages",redefined,true
+11043,Manufacture of ice (except dry ice),no change,false
+12001,Manufacture of cigarettes,no change,false
+12009,Manufacture of tobacco products n.e.c.,renamed,false
+13100,"Spinning, weaving and finishing of textiles",redefined,true
+13910,Manufacture of knitted and crocheted fabrics and laces,no change,false
+13921,Manufacture of made-up household textile articles,redefined and renamed,true
+13929,Manufacture of made-up textile articles n.e.c (except apparel),redefined and renamed,true
+13930,Manufacture of carpets and rugs,redefined,true
+13940,"Manufacture of cordage, rope, twine and netting",no change,false
+13990,Manufacture of other textiles n.e.c.,redefined and renamed,true
+14101,Manufacture of outer garments,redefined,true
+14102,Manufacture of brassieres and other undergarments,redefined,true
+14103,Tailoring and dressmaking to individual order,no change,false
+14109,Manufacture of wearing apparel n.e.c. (except fur apparel),renamed,false
+14200,Manufacture of fur apparel and articles of fur,redefined and renamed,true
+15110,Tanning and dressing of leather; dressing and dyeing of fur,no change,false
+15121,"Manufacture of luggage, bags, brief cases and the like",no change,false
+15122,Manufacture of handbags,no change,false
+15129,"Manufacture of saddlery, harness and articles of leather n.e.c.",redefined and renamed,true
+15200,Manufacture of footwear,no change,false
+16101,Sawmilling,no change,false
+16102,Preservation of wood,no change,false
+16109,Sawmilling and planing of wood n.e.c.,no change,false
+16211,Manufacture of plywood and veneer,no change,false
+16219,"Manufacture of laminboard, particle board and other panels and boards n.e.c.",redefined,true
+16291,"Manufacture of wooden window, door and other millwork (except prefabricated wooden building structures)",redefined,true
+16292,Manufacture of household and kitchen wooden ware (except wooden footwear),no change,false
+16293,Manufacture of wooden containers,no change,false
+16294,Rattan processing,renumbered,false
+16299,"Manufacture of other products of wood and articles of cork, straw and plaiting materials n.e.c.",redefined,true
+17010,"Manufacture of pulp, paper and paperboard",no change,false
+17021,Manufacture of corrugated paper and paperboard,no change,false
+17022,Manufacture of containers and boxes of paper and paperboard,no change,false
+17091,Manufacture of joss paper and other related ceremonial paper products,renamed,false
+17092,"Manufacture of sanitary towels, toilet paper, paper towels, disposable diapers and related paper products",no change,false
+17093,"Manufacture of paper cups, plates and utensils",no change,false
+17094,"Manufacture of unprinted cards, envelopes and stationery",renamed,false
+17099,Manufacture of other articles of paper and paperboard n.e.c.,renamed,false
+18111,"Printing of periodicals, books and magazines",renumbered,false
+18112,Commercial printing,redefined and renumbered and renamed,true
+18113,Silk screen/metal printing,renumbered and renamed,false
+18121,Bookbinding,redefined and renamed,true
+18122,Colour separation,no change,false
+18129,Service activities related to printing n.e.c.,renamed,false
+18200,Reproduction of recorded media/phonograph records/magnetic tapes/compact discs/non-customised software,renamed,false
+19100,Manufacture of coke oven products,no change,false
+19201,Petroleum refineries,no change,false
+19202,Manufacture of petroleum lubricating oil,no change,false
+19209,Manufacture of refined petroleum products n.e.c.,no change,false
+20111,Manufacture of industrial gases and dry ice,redefined,true
+20112,Manufacture of basic industrial acids and alkalis,redefined,true
+20113,Manufacture of basic chemicals (except fertilisers and nitrogen),redefined and renamed,true
+20114,Manufacture of solvents,redefined,true
+20119,Manufacture of basic chemicals n.e.c.,redefined,true
+20120,Manufacture of fertilisers and nitrogen compounds,redefined,true
+20131,Manufacture of petrochemical primary products,redefined and renamed,true
+20132,Manufacture of derivatives and intermediates produced from basic building blocks,redefined and renamed,true
+20133,Manufacture of synthetic rubber,no change,false
+20210,Manufacture of pesticides and other agro-chemical products,redefined and renamed,true
+20221,Manufacture of paints,no change,false
+20222,Manufacture of varnishes and lacquers,renamed,false
+20223,"Manufacture of printing ink, prepared pigments and dyes",new,true
+20229,"Manufacture of paints, varnishes and similar coatings, printing ink and mastics n.e.c.",redefined and renamed,true
+20231,"Manufacture of soap, detergents, washing and other cleaning preparations",redefined,true
+20232,Manufacture of perfumes and fragrances,no change,false
+20233,Manufacture of cosmetics and toiletries,no change,false
+20234,Manufacture of waxes and polishes and deodorising preparations,no change,false
+20241,Manufacture of food chemicals and additives,renamed,false
+20242,Manufacture of additives for mineral oil,redefined and renamed,true
+20249,Manufacture of additives n.e.c.,no change,false
+20291,Manufacture of epoxy moulding compounds and phenolic moulding compounds,no change,false
+20292,"Manufacture of ultrapure electronic chemicals, materials and laminates",no change,false
+20293,"Manufacture of water treatment, waste treatment and oilfield chemicals",no change,false
+20294,Manufacture of writing and drawing inks,redefined and renamed,true
+20295,"Manufacture of photographic film, paper, plate and chemicals",redefined,true
+20296,Manufacture of adhesives and sealants,no change,false
+20297,Manufacture of catalysts and catalyst regeneration,no change,false
+20298,Manufacture of biofuels,no change,false
+20299,Manufacture of other chemical products n.e.c.,redefined and renamed,true
+20300,Manufacture of man-made fibres (except glass),redefined,true
+21011,Manufacture of pharmaceutical intermediates and fine chemicals for human use,redefined,true
+21012,Manufacture of pharmaceutical products and preparations for human use,redefined and renamed,true
+21013,Manufacture of pharmaceutical products for veterinary use,no change,false
+21021,Manufacture of vaccines for human use,no change,false
+21022,Manufacture of other biological products and preparations for human use,redefined,true
+21023,Manufacture of biological products and preparations for veterinary use,redefined,true
+21030,Manufacture of Traditional Chinese Medicine,no change,false
+22111,"Processing, grading and packing of rubber; processing of rubber latex",redefined and renamed,true
+22119,Processing of natural gums n.e.c.,redefined and renamed,true
+22121,Manufacture of tyres and tubes,no change,false
+22122,Retreading and vulcanising of tyres,no change,false
+22191,Manufacture of foam rubber products (except foam rubber mattresses),renamed,false
+22192,Manufacture of rubber automotive parts,no change,false
+22193,Manufacture of industrial and mechanical rubber goods,redefined,true
+22194,Manufacture of rubber floorings,redefined,true
+22199,Manufacture of other rubber products n.e.c. (except rubber footwear and toys),redefined,true
+22211,"Manufacture of plastic tableware, household and kitchen ware (except disposable utensils)",renamed,false
+22212,Manufacture of styrofoam and plastic disposable utensils,no change,false
+22213,"Manufacture of plastic sheet, film and articles thereof",redefined and renamed,true
+22214,"Manufacture of plastic bottles, boxes and containers (except for household use)",no change,false
+22215,Manufacture of plastic pipes and tubes,no change,false
+22216,Manufacture of plastic precision engineering parts,no change,false
+22217,"Manufacture of PVC files, holders and albums",no change,false
+22218,Manufacture of plastic cable ties,no change,false
+22219,Manufacture of plastic products n.e.c. (except plastic footwear and toys),no change,false
+22220,Plastic product services,redefined,true
+23100,Manufacture of glass and glass products,redefined and renamed,true
+23910,Manufacture of clay products,new,true
+23930,Manufacture of other porcelain and ceramic products,new,true
+23940,"Manufacture of cement, lime and plaster",no change,false
+23951,Manufacture of ready-mix concrete,no change,false
+23959,"Manufacture of articles of concrete, cement and plaster n.e.c. (except precast concrete components)",no change,false
+23960,"Cutting, shaping and finishing of stone",redefined and renamed,true
+23991,Manufacture of fibreglass and fibreglass products,renumbered,false
+23992,Manufacture of other insulation products,redefined and renumbered and renamed,true
+23993,Manufacture of non-structural pre-cast components,renumbered and renamed,false
+23994,Manufacture of asphalt premix,renumbered,false
+23999,Manufacture of other non-metallic mineral products n.e.c.,redefined and renamed,true
+24101,Iron and steel rolling mills,redefined,true
+24102,Manufacture of ferrous metal alloys,no change,false
+24109,Manufacture of basic iron and steel n.e.c.,renamed,false
+24201,Manufacture of non-ferrous metal alloys,redefined and renumbered,true
+24209,Manufacture of basic precious and non-ferrous metals n.e.c.,redefined,true
+24310,Iron and steel foundries,no change,false
+24320,Non-ferrous metal foundries,no change,false
+25111,"Manufacture of metal doors, window and door frames, grilles and gratings",no change,false
+25112,Manufacture of metal strips and slabs,renamed,false
+25113,Manufacture of metal pipes and tubes,no change,false
+25114,Manufacture of steel structural component,no change,false
+25119,Manufacture of structural metal products n.e.c.,renamed,false
+25120,"Manufacture/repair of tanks, reservoirs and containers of metal",redefined and renamed,true
+25131,"Manufacture/repair of heating boilers, radiators and correctors",redefined and renamed,true
+25139,Manufacture/repair of steam generators n.e.c. (except central heating hot water boilers),redefined and renamed,true
+25200,Manufacture/repair of weapons and ammunition,redefined and renamed,true
+25911,Iron and steel and non-ferrous forgings,no change,false
+25912,Manufacture of leadframe,renumbered,false
+25913,Metal stampings (except metal caps),renumbered,false
+25919,Pressing and roll-forming of metal and powder metallurgy n.e.c.,redefined,true
+25921,Electroplating and plating of metals and formed products,no change,false
+25922,Polishing of metals and formed products,no change,false
+25923,Rustproofing of metals and formed products,no change,false
+25924,Heat treatment for metals,no change,false
+25929,Metal product services n.e.c.,redefined,true
+25931,"Manufacture of table, kitchen and other cutlery",no change,false
+25932,Manufacture of hand and edge tools,no change,false
+25939,Manufacture of general hardware n.e.c.,redefined and renamed,true
+25941,Manufacture of uninsulated wire,redefined and renamed,true
+25949,Manufacture of metal wire and cable products n.e.c.,no change,false
+25951,Manufacture of tinplate cans,no change,false
+25952,Manufacture of other tinplate and zinc articles,redefined and renamed,true
+25959,"Manufacture of metal cans, containers and related products n.e.c.",renamed,false
+25991,Manufacture of sanitary ware of enamelled iron and metal and plumbers' ware of brass,no change,false
+25992,"Manufacture of plumbing, heating and related products (except electric)",renamed,false
+25993,"Manufacture of bolts, nuts, rivets, fasteners and screw machine products",no change,false
+25994,Manufacture of pipe fittings,no change,false
+25995,Manufacture of springs,no change,false
+25996,Manufacture of kitchen and household utensils,redefined and renamed,true
+25997,Manufacture of metal precision components,no change,false
+25998,"Slitting, shearing and pasting of metal sheeting",no change,false
+25999,Manufacture of other fabricated metal products n.e.c.,renamed,false
+26111,Manufacture of discrete devices,renamed,false
+26112,Semiconductor wafer fabrication,no change,false
+26113,Assembly and testing of semiconductors,no change,false
+26114,Manufacture of solar wafers,no change,false
+26115,Manufacture of solar cells,no change,false
+26119,Manufacture of semiconductor devices n.e.c.,no change,false
+26121,Manufacture of capacitors,no change,false
+26122,Manufacture of printed circuit boards without electronic parts,no change,false
+26123,Manufacture of printed circuit boards with electronic parts,no change,false
+26124,Manufacture of piezo-electric devices,redefined and renamed,true
+26125,Manufacture of electronic display devices (except light emitting diodes),no change,false
+26126,Manufacture of electronic connectors,no change,false
+26129,Manufacture of other electronic components and boards n.e.c.,no change,false
+26201,Manufacture of computers and data processing equipment (except computer peripheral equipment),no change,false
+26202,Manufacture of disk drives,redefined and renamed,true
+26203,Manufacture of printers,no change,false
+26204,Manufacture of smart cards and related products,renamed,false
+26209,Manufacture of computers and peripheral equipment n.e.c.,no change,false
+26301,Manufacture of telecommunications apparatus,renamed,false
+26302,Manufacture of networking products,redefined and renamed,true
+26303,Manufacture of wireless communications equipment,redefined and renamed,true
+26304,Manufacture of electronic security systems,renamed,false
+26309,Manufacture of communications equipment n.e.c.,no change,false
+26400,Manufacture of consumer electronics,redefined,true
+26511,Manufacture/repair of engineering and scientific instruments,redefined and renamed,true
+26512,Manufacture/repair of measuring devices,redefined and renamed,true
+26513,Manufacture/repair of process control equipment and related products,redefined and renamed,true
+26520,Manufacture of watches and clocks,new,true
+26601,Manufacture/repair of electrotherapeutic devices,redefined and renamed,true
+26602,Manufacture/repair of irradiation and electromedical equipment and instruments,redefined and renamed,true
+26701,Manufacture of photographic equipment and parts,renamed,false
+26709,Manufacture of optical instruments and photographic equipment n.e.c.,no change,false
+26801,Manufacture of disk media,no change,false
+26802,"Manufacture of blank magnetic tapes, diskettes, Blu-ray technology discs, CDs, DVDs and VCDs",no change,false
+27101,Manufacture/repair of electric motors,renamed,false
+27102,Manufacture/repair of electric generators,renamed,false
+27103,Manufacture/repair of transformers,renamed,false
+27104,Manufacture/repair of switchgear and switchboard apparatus,redefined and renamed,true
+27109,"Manufacture/repair of electric motors, generators, transformers and electricity distribution and control apparatus n.e.c.",renamed,false
+27201,Manufacture of primary batteries,no change,false
+27202,Manufacture of secondary batteries,redefined,true
+27321,Manufacture of telecommunications cables and wires,no change,false
+27322,Manufacture of electric power cables and wires,no change,false
+27323,Manufacture of wire and cable assemblies and harnesses,redefined and renumbered,true
+27329,Manufacture of electronic and electric wires and cables n.e.c.,redefined and renamed,true
+27330,Manufacture/repair of wiring devices,renamed,false
+27400,Manufacture/repair of electric lamps and lighting equipment,redefined and renamed,true
+27501,Manufacture of electrical household appliances,redefined and renamed,true
+27509,Manufacture of domestic appliances n.e.c.,renamed,false
+27900,"Manufacture of other electrical equipment, apparatus, appliances and supplies",new,true
+28111,"Manufacture/repair of engines and turbines (except aircraft, vehicle, cycle and marine engines)",redefined and renamed,true
+28112,Manufacture/repair of marine engine,redefined and renamed,true
+28121,Manufacture/repair of pumps,redefined and renamed,true
+28122,"Manufacture/repair of taps, cocks and valves",redefined and renamed,true
+28129,"Manufacture/repair of pumps, compressors, taps and valves n.e.c.",renamed,false
+28141,Manufacture of bearings,redefined and renamed,true
+28142,"Manufacture/repair of gears, gearing and driving elements",renamed,false
+28150,"Manufacture/repair of ovens, furnaces and furnace burners",renamed,false
+28161,Manufacture/repair of lifting and hoisting machinery (except electrical),redefined and renamed,true
+28162,Manufacture/repair of lifts and escalators,redefined and renamed,true
+28169,Manufacture/repair of lifting and handling equipment n.e.c.,renamed,false
+28171,Manufacture of office machinery and equipment (except computers and peripheral equipment),redefined,true
+28172,Repair and maintenance of office machinery and equipment,no change,false
+28181,Manufacture/repair of industrial robots,redefined and renamed,true
+28182,Manufacture/repair of service robots,renamed,false
+28189,Manufacture/repair of robots n.e.c.,renamed,false
+28191,"Manufacture/repair of refrigerating, air-conditioning and ventilating machinery and equipment (except household refrigerators)",renamed,false
+28192,Manufacture/repair of separation/mixing equipment,redefined and renamed,true
+28193,Manufacture/repair of solar modules and panels,renamed,false
+28194,Manufacture/repair of welding and soldering equipment,redefined and renamed,true
+28195,Manufacture/repair of packaging machinery,renamed,false
+28199,Manufacture/repair of other general purpose machinery and equipment n.e.c. (except electrical and electronic),redefined and renamed,true
+28210,Manufacture/repair of agricultural and forestry machinery,redefined and renamed,true
+28221,Manufacture/repair of machinery and machine-tools - metal cutting types,redefined and renamed,true
+28222,Manufacture/repair of machinery and machine-tools - metal forming types,redefined and renamed,true
+28223,"Manufacture/repair of dies, moulds, tools, jigs and fixtures",renamed,false
+28224,Manufacture/repair of machine tool accessories,redefined and renamed,true
+28229,Manufacture/repair of metal-forming machinery and machine tools n.e.c.,renamed,false
+28241,Manufacture/repair of oil rigs,renamed,false
+28242,Manufacture/repair of other oilfield and gasfield machinery and equipment,renamed,false
+28243,Manufacture/repair of construction machinery and parts,renamed,false
+28249,"Manufacture/repair of machinery for mining, quarrying and construction n.e.c.",redefined and renamed,true
+28251,Manufacture/repair of machinery for food products processing,renamed,false
+28252,Manufacture/repair of machinery for beverage production,renamed,false
+28253,Manufacture/repair of machinery for tobacco processing,renamed,false
+28260,"Manufacture/repair of machinery for textile, apparel and leather production",renamed,false
+28271,Manufacture of probe cards,no change,false
+28272,Manufacture of bonding tools,no change,false
+28273,Manufacture/repair of semiconductor assembly and testing equipment,redefined and renamed,true
+28274,Manufacture/repair of semiconductor foundry equipment,renamed,false
+28291,Manufacture/repair of water/waste water treatment equipment,renamed,false
+28292,Manufacture/repair of plastic processing machinery,renamed,false
+28293,Manufacture/repair of additive manufacturing (AM) equipment,redefined and renumbered and renamed,true
+28299,Manufacture/repair of other special purpose machinery n.e.c.,redefined and renamed,true
+28300,"Installation of industrial machinery and equipment, mechanical engineering works",redefined,true
+29100,Manufacture and assembly of motor vehicles (except motorcycles and scooters),renamed,false
+29200,"Manufacture of motor vehicle bodies (coachwork), trailers and semi-trailers",redefined,true
+29300,Manufacture of parts and accessories for motor vehicles,redefined and renamed,true
+30110,"Building and repairing of ships, tankers, off-shore structures and other ocean-going vessels",redefined and renamed,true
+30120,"Building and repair of pleasure crafts, lighters and boats",redefined,true
+30200,Manufacture/repair of railway and tramway locomotives and rolling stock,redefined and renamed,true
+30301,Manufacture and assembly of aircraft and spacecraft,redefined and renamed,true
+30302,Repair and servicing of aircraft and spacecraft,renamed,false
+30400,Manufacture/repair of military fighting vehicles,redefined and renamed,true
+30910,Manufacture and assembly of motorcycles and scooters,redefined and renamed,true
+30920,"Manufacture and assembly of bicycles, tricycles, trishaws and invalid carriages",redefined and renamed,true
+30990,Manufacture/repair of other transport equipment n.e.c.,redefined and renamed,true
+31001,Manufacture of furniture and fixtures of wood,renamed,false
+31002,Manufacture of furniture of rattan and cane,no change,false
+31003,Manufacture of furniture and fixtures primarily of metal,no change,false
+31004,"Manufacture of furniture of other materials (except primarily of stone, ceramic or concrete)",no change,false
+31005,Manufacture of window and door screens and shades,no change,false
+31006,Manufacture of mattresses,redefined and renamed,true
+31009,Manufacture of furniture n.e.c.,no change,false
+32111,Manufacture of jewellery (except costume jewellery),no change,false
+32119,Manufacture of jewellery and related articles n.e.c. (except costume jewellery),redefined,true
+32120,Manufacture of costume jewellery and related articles,no change,false
+32200,Manufacture of musical instruments,no change,false
+32300,Manufacture of sporting and athletic goods,renamed,false
+32400,Manufacture of games and toys,redefined,true
+32501,Manufacture of medical research and clinical diagnostic instruments and supplies,redefined and renamed,true
+32502,Manufacture of medical disposables and surgical supplies,redefined and renamed,true
+32503,Manufacture of implantables and artificial limbs,redefined and renamed,true
+32504,Manufacture of ophthalmic goods,redefined and renamed,true
+32509,Manufacture of medical and dental instruments and supplies n.e.c.,renamed,false
+32901,Manufacture of signs and advertising displays,renamed,false
+32909,Other manufacturing industries n.e.c.,redefined,true
+35101,Generation of electricity from non-renewable sources,redefined and renamed,true
+35102,Generation of electricity from renewable sources,redefined and renamed,true
+35103,"Transmission, distribution and sale of electricity",redefined,true
+35200,Manufacture of gas; distribution of gaseous fuels through mains; processing of natural gas,new,true
+35300,Supply of air or water for cooling or heating purposes,redefined,true
+35400,Activities of brokers and agents for electric power and natural gas,new,true
+36000,"Collection, purification and distribution of water",redefined and renamed,true
+37000,Operation of sewer systems,redefined and renamed,true
+38100,Collection of waste,redefined,true
+38200,Treatment and disposal of waste,redefined and renamed,true
+38301,Recycling of metal waste and scrap,redefined,true
+38309,Recycling of non-metal waste n.e.c.,redefined and renamed,true
+39000,Carbon capture activities,new,true
+41001,General contractors for building construction and major upgrading works,redefined and renamed,true
+41002,Structural repair contractors,no change,false
+41009,Construction of buildings n.e.c.,redefined and renamed,true
+42100,Civil engineering general contractors,new,true
+42200,"Road, railway and associated viaduct, bridge and tunnel construction",new,true
+42301,Water and gas pipe-line and sewer construction,renumbered,false
+42302,Communications and power line construction,renumbered,false
+42901,Land reclamation works,no change,false
+42902,Dam and drainage construction,no change,false
+42903,Marine construction,renamed,false
+42909,Construction of other civil engineering projects n.e.c.,redefined and renamed,true
+43110,Wrecking and demolition works,no change,false
+43121,"Soil investigation, treatment and stabilisation",renamed,false
+43122,Excavation and earthmoving works,no change,false
+43129,Site preparation n.e.c.,redefined,true
+43210,Electrical works,redefined,true
+43220,"Installation of plumbing, heating (non-electric) and air-conditioning systems",no change,false
+43291,Installation and erection of building equipment,renamed,false
+43292,Installation of building automated systems for remote monitoring,renumbered,false
+43293,Installation of awning and window shades,renumbered,false
+43294,Installation of thermal and sound insulation,renumbered and renamed,false
+43295,Signcraft installation,renumbered,false
+43299,Other construction installation n.e.c.,no change,false
+43301,Renovation contractors,redefined,true
+43302,Tile setting and plastering,no change,false
+43303,Joinery and other woodworks,renamed,false
+43304,Painting and decorating,no change,false
+43305,Glass and glazing works; mirror and shower screen installation,renamed,false
+43306,Curtain walling/cladding works,no change,false
+43307,"Installation of doors, gates, grilles and windows",no change,false
+43309,Building completion and finishing n.e.c.,no change,false
+43901,"Foundation works; micropiling, conventional piling and underpinning",renamed,false
+43902,"Brick laying, stone setting and cement works",no change,false
+43903,Roofing works; timber carcassing,renamed,false
+43904,Production of pre-cast components,no change,false
+43905,Scaffolding works,no change,false
+43906,Sandblasting/shotblasting works (except ships),no change,false
+43907,Production of Prefabricated Prefinished Volumetric Construction (PPVC) modules,no change,false
+43909,Other specialised construction activities n.e.c.,redefined and renamed,true
+46100,Wholesale on a fee or commission basis,renamed,false
+46211,Wholesale of cut flowers and plants,no change,false
+46212,Wholesale of aquarium fishes and related accessories/products,renamed,false
+46213,Wholesale of pet birds and animals and related accessories/products,renamed,false
+46219,Wholesale of agricultural raw materials and live animals n.e.c. (except tropical produce),redefined and renamed,true
+46221,Wholesale of rubber,renamed,false
+46222,Wholesale of pepper and other spices,no change,false
+46223,"Wholesale of coffee, cocoa and tea",no change,false
+46224,Wholesale of coconut,no change,false
+46225,Wholesale of palm oil,no change,false
+46229,Wholesale of tropical produce n.e.c.,no change,false
+46301,Wholesale of fruits and vegetables,renamed,false
+46302,"Wholesale of livestock, meat, poultry, eggs and seafood",renamed,false
+46303,Wholesale of a general line of groceries,redefined and renamed,true
+46304,Wholesale of confectionery and bakery products,no change,false
+46305,Wholesale of ice-cream,no change,false
+46306,Wholesale of health supplements,no change,false
+46307,"Wholesale of liquor, soft drinks and beverages",no change,false
+46308,Wholesale of tobacco products,no change,false
+46309,"Wholesale of food, beverages and tobacco n.e.c.",renamed,false
+46411,Wholesale of textiles and leathers,no change,false
+46412,Wholesale of adults' clothing,no change,false
+46413,Wholesale of children and infants' clothing,renamed,false
+46414,Wholesale of footwear,no change,false
+46415,"Wholesale of bags, luggage and travel accessories",no change,false
+46416,Wholesale of sewing and clothing accessories,renamed,false
+46421,Wholesale of jewellery made from precious metals and stones,no change,false
+46422,Wholesale of costume jewellery,no change,false
+46423,Wholesale of watches and clocks,no change,false
+46424,Wholesale of personal care products,redefined and renamed,true
+46429,Wholesale of personal effects n.e.c.,no change,false
+46431,Wholesale of furniture,renamed,false
+46432,Wholesale of furnishings,renamed,false
+46433,Wholesale of lighting and lighting accessories,no change,false
+46434,"Wholesale of crockery, cutlery and kitchen utensils",no change,false
+46435,Wholesale of household electrical appliances and equipment,renamed,false
+46436,Wholesale of audio and video equipment (except electrical and electronic components),redefined and renamed,true
+46439,"Wholesale of furniture, home furnishings and other household equipment n.e.c.",no change,false
+46441,Wholesale of sporting goods and equipment,redefined and renamed,true
+46442,Wholesale of music and video recordings,renamed,false
+46443,Wholesale of toys and games,no change,false
+46444,Wholesale of computer games,renamed,false
+46445,Wholesale of musical instruments and scores,renumbered,false
+46449,Wholesale of sporting and other recreational goods n.e.c.,no change,false
+46451,Wholesale of antiques and works of art,no change,false
+46452,Wholesale of handicrafts and gifts,no change,false
+46453,Wholesale of artificial flowers and plants,no change,false
+46459,Wholesale of handicrafts and fancy goods n.e.c.,no change,false
+46461,Wholesale of medicinal and pharmaceutical products (Western),no change,false
+46462,Wholesale of medicine and herbs (except Western),renamed,false
+46471,Wholesale of paper and paper products,no change,false
+46472,Wholesale of packaging materials,no change,false
+46473,Wholesale of stationery,no change,false
+46474,Wholesale of books and magazines,no change,false
+46479,"Wholesale of paper, paper-related products, stationery, cellophane products and packaging materials n.e.c.",redefined and renamed,true
+46491,Wholesale of optical equipment and supplies (except binoculars),renamed,false
+46492,Wholesale of photographic equipment and supplies,renamed,false
+46499,Wholesale of other household goods n.e.c.,redefined,true
+46511,Wholesale of computer hardware and peripheral equipment (except cybersecurity related hardware and peripheral equipment),redefined,true
+46512,Wholesale of computer software (except games and cybersecurity software),no change,false
+46513,Wholesale of computer accessories,renamed,false
+46514,"Wholesale of cybersecurity software, hardware and peripheral equipment",no change,false
+46521,Wholesale of telecommunications equipment (except handphones),renamed,false
+46522,Wholesale of electronic components,no change,false
+46523,Wholesale of handphones and related telecommunications and peripheral equipment,redefined and renamed,true
+46530,"Wholesale of agricultural machinery, equipment and supplies",no change,false
+46541,Wholesale of industrial machinery and equipment,redefined and renamed,true
+46542,Wholesale of construction equipment,renamed,false
+46543,"Wholesale of lifts, escalators and industrial and office air-conditioning equipment",no change,false
+46544,Wholesale of electrical and wiring accessories,no change,false
+46549,"Wholesale of industrial, construction and related machinery and equipment n.e.c.",no change,false
+46551,Wholesale of marine equipment and accessories,renamed,false
+46552,Wholesale of aircraft equipment and supplies,renamed,false
+46559,Wholesale of transport equipment n.e.c. (except motor vehicles and motorcycles),redefined and renamed,true
+46561,Wholesale of motor vehicles (except motorcycles and scooters),no change,false
+46562,Wholesale of motorcycles and scooters,redefined,true
+46563,Wholesale of parts and accessories for motor vehicles,renamed,false
+46591,Wholesale of office machines and equipment,renamed,false
+46592,"Wholesale of medical, professional, scientific and precision equipment",no change,false
+46593,Wholesale of commercial food service equipment,renamed,false
+46594,Wholesale of service establishment equipment and supplies,renamed,false
+46595,Wholesale of security and safety equipment,no change,false
+46599,Wholesale of other machinery and equipment n.e.c.,no change,false
+46610,Wholesale of fuels and related products,no change,false
+46620,Wholesale of metals and metal ores (except general hardware),renamed,false
+46631,"Wholesale of logs, sawn timber, plywood and related products",no change,false
+46632,Wholesale of general hardware,renamed,false
+46633,Wholesale of structural clay and concrete products,renamed,false
+46634,Wholesale of paints,renamed,false
+46635,Wholesale of glass,no change,false
+46639,"Wholesale of construction materials, hardware, plumbing and heating equipment and supplies n.e.c.",renamed,false
+46641,Wholesale of basic industrial chemicals (except fertilisers),no change,false
+46642,Wholesale of chemical fertilisers,no change,false
+46643,Wholesale of petrochemical products,no change,false
+46649,Wholesale of chemicals and chemical products n.e.c.,redefined,true
+46651,"Wholesale of scrap, junk and waste dealers",redefined,true
+46659,"Wholesale of other intermediate products, waste and scrap n.e.c.",redefined,true
+46661,Ship chandlers,no change,false
+46662,Ship bunkering,no change,false
+46900,Wholesale trade of a variety of goods without a dominant product,redefined,true
+47101,Supermarkets and hypermarkets,no change,false
+47102,"Mini-marts, convenience stores and provision shops",no change,false
+47103,Department stores,no change,false
+47109,Retail sale in non-specialised stores n.e.c.,renamed,false
+47211,Retail sale of fruits and vegetables,no change,false
+47212,"Retail sale of meat, poultry, eggs and seafood",no change,false
+47213,Retail sale of confectionery and bakery products (not manufactured on site),redefined,true
+47214,Retail sale of health supplements,no change,false
+47219,Retail sale of food n.e.c.,no change,false
+47220,Retail sale of beverages,no change,false
+47230,Retail sale of tobacco products,no change,false
+47311,Retail sale of motor vehicles (except motorcycles and scooters),no change,false
+47312,Retail sale of motorcycles and scooters,redefined,true
+47313,Retail sale of tyres and batteries for motor vehicles,renamed,false
+47314,Retail sale of parts and accessories for motor vehicles,renamed,false
+47320,Retail sale of automotive fuel,renamed,false
+47411,Retail sale of handphones and related telecommunications and peripheral equipment,redefined and renamed,true
+47412,"Retail sale of computer hardware and peripheral equipment, and computer software (except games and cybersecurity hardware and software)",redefined and renamed,true
+47413,Retail sale of computer games,renamed,false
+47414,Retail sale of computer and office equipment consumables,renamed,false
+47415,"Retail sale of cybersecurity software, hardware and peripheral equipment",no change,false
+47510,Retail sale of textiles,no change,false
+47521,Retail sale of paints,no change,false
+47522,Retail sale of hardware,redefined and renamed,true
+47529,"Retail sale of hardware, paint and glass n.e.c.",renamed,false
+47531,Retail sale of furniture,renamed,false
+47532,Retail sale of furnishings,redefined and renamed,true
+47533,Retail sale of lighting and lighting accessories,no change,false
+47534,"Retail sale of crockery, cutlery and kitchen utensils",no change,false
+47535,Retail sale of household electrical appliances and equipment,redefined and renamed,true
+47536,Retail sale of security and safety equipment,renumbered,false
+47539,"Retail sale of electrical household appliances, furniture, lighting equipment and other household articles n.e.c.",no change,false
+47610,"Retail sale of books, newspapers and stationery",redefined and renamed,true
+47620,Retail sale of music and video recordings,renamed,false
+47630,Retail sale of sports apparel and equipment,redefined and renamed,true
+47640,Retail sale of games and toys,no change,false
+47650,Retail sale of musical instruments and scores,renumbered,false
+47711,Retail sale of clothing for adults,no change,false
+47712,Retail sale of children and infants' clothing,renamed,false
+47713,Retail sale of footwear,no change,false
+47714,"Retail sale of bags, luggage and travel accessories",no change,false
+47715,Retail sale of sewing and clothing accessories,renamed,false
+47719,"Retail sale of clothing, footwear and leather articles n.e.c.",no change,false
+47721,Retail sale of personal care products,redefined and renamed,true
+47722,Pharmacies and drug stores (Western),no change,false
+47723,Chinese medicine shops,no change,false
+47729,Retail sale of pharmaceutical and medical goods n.e.c.,redefined,true
+47731,Retail sale of jewellery made from precious metals and stones,no change,false
+47732,Retail sale of costume jewellery,no change,false
+47733,Retail sale of watches and clocks,no change,false
+47739,Retail sale of personal effects n.e.c.,no change,false
+47741,Retail sale of antiques and works of art,no change,false
+47742,"Retail sale of handicrafts, collectibles and gifts",no change,false
+47743,Retail sale of cut flowers,renamed,false
+47744,Retail sale of artificial flowers and plants,no change,false
+47745,Retail sale of aquarium fishes and related accessories/products,renamed,false
+47746,Retail sale of pet birds and animals and related accessories/products,renamed,false
+47749,"Retail sale of handicrafts and fancy goods, flowers, plants and pet animals n.e.c.",no change,false
+47751,Retail sale of spectacles and other optical goods,no change,false
+47752,Retail sale of cameras and other photographic goods,no change,false
+47759,Retail sale of optical and photographic goods n.e.c.,no change,false
+47761,Retail sale of joss paper and other ceremonial products,no change,false
+47762,Retail sale of liquefied petroleum gas (LPG),no change,false
+47769,Retail sale of other goods n.e.c.,redefined and renamed,true
+47770,Retail sale of second-hand goods in stores,no change,false
+47801,Stalls selling uncooked food,renamed,false
+47802,Stalls selling other goods (except uncooked food),redefined and renamed,true
+49101,Railroad services,no change,false
+49102,Mass rapid transit systems,renamed,false
+49211,Public bus services (scheduled services),no change,false
+49212,Chartered bus services,renamed,false
+49213,Inter-country bus services,no change,false
+49214,Street-hail and ride-hail service providers,redefined,true
+49215,Rental and leasing of cars with driver (except street-hail and ride-hail service providers),renamed,false
+49220,Aerial cableways,renamed,false
+49231,Freight transport by road,redefined,true
+49232,Moving services,no change,false
+49233,Rental and leasing of freight land transport vehicle with driver,renamed,false
+49300,Transport via pipelines,redefined,true
+50011,International cruise services,no change,false
+50012,Other sight-seeing cruise services,redefined and renamed,true
+50013,Passenger ferry services,no change,false
+50014,Chartering of ships and boats with crew (passenger),redefined,true
+50021,Shipping companies and chartering of ships/boats with crew (freight),redefined and renamed,true
+50022,"Operators and charterers of barges, tugboats and bumboats (freight)",no change,false
+50023,Branches of foreign shipping lines,no change,false
+51001,Airlines (passenger),no change,false
+51002,Airlines (freight),no change,false
+51003,Branches of foreign airlines (passenger),no change,false
+51004,Branches of foreign airlines (freight),no change,false
+51005,Aircraft chartering with operator,redefined,true
+52101,General warehousing,redefined,true
+52102,Refrigerated warehousing and storage,redefined,true
+52103,Storage for dangerous goods,no change,false
+52109,Specialised storage n.e.c.,redefined and renamed,true
+52211,Carpark management and operation services,redefined,true
+52212,Motor vehicle towing services,no change,false
+52219,Supporting services to land transport n.e.c.,redefined,true
+52221,Representative offices of foreign shipping lines,no change,false
+52222,Shipping agencies (freight),no change,false
+52223,Port operators,no change,false
+52224,Lighterage services,no change,false
+52225,Salvaging of distressed vessels and cargos,no change,false
+52226,Ship management services,no change,false
+52227,Ship brokering services,no change,false
+52229,Supporting services to water transport n.e.c.,redefined,true
+52231,Representative offices of foreign airlines,no change,false
+52232,Airline agencies (freight),no change,false
+52233,Airport operation services,redefined,true
+52234,Airport terminal services,renamed,false
+52239,Supporting services to air transport n.e.c.,redefined,true
+52241,Container depot services,no change,false
+52242,Industrial cargo lifting and moving services (except for use in construction industry),redefined and renamed,true
+52243,Stevedoring services,no change,false
+52251,Classification societies,no change,false
+52252,Marine surveying services (except classification societies),redefined and renamed,true
+52291,Cargo surveying services,no change,false
+52292,Freight transport arrangement,no change,false
+53100,National post activities,renamed,false
+53200,Courier activities (except national post activities),renamed,false
+55101,Hotels,no change,false
+55109,Short term accommodation activities n.e.c.,new,true
+55900,"Hostels and dormitories for students, workers and other individuals",redefined,true
+56111,Restaurants,redefined,true
+56112,Cafes,redefined,true
+56121,Fast food outlets,redefined,true
+56122,"Operators of food courts, hawker centres, coffee shops and canteens (with mainly food and beverage income)",redefined and renamed,true
+56123,Food and drinks kiosks mainly for takeaway and delivery,redefined and renamed,true
+56130,Pubs,no change,false
+56140,Stalls selling cooked food and prepared drinks,renamed,false
+56200,Food caterers,no change,false
+58110,"Publishing of books, brochures, musical books and other publications",redefined,true
+58120,Publishing of directories and mailing lists,redefined and renamed,true
+58131,Publishing of news,redefined,true
+58132,"Publishing of journals, periodicals and magazines",redefined,true
+58190,Other publishing activities,redefined and renamed,true
+58201,Publishing of games software/applications,redefined,true
+58202,Publishing of software/applications (non-games),redefined,true
+59111,Movie production,no change,false
+59112,"Production of advertisements, corporate videos and event videos",no change,false
+59113,"Production of dramas, variety shows and documentaries",redefined and renamed,true
+59114,Animation production,no change,false
+59119,"Movie, video, television and other programme production activities n.e.c.",redefined,true
+59120,"Movie, video, television and other programme post-production activities",redefined and renamed,true
+59131,Movie distribution,no change,false
+59132,Distribution of television programmes,renamed,false
+59139,"Movie, video, television and other programme distribution activities n.e.c.",no change,false
+59140,Movie projection activities,renamed,false
+59201,Sound recording production,redefined,true
+59202,Music publishing and distribution activities,redefined,true
+60100,Radio programme production and broadcasting,redefined,true
+60200,Television programming and broadcasting,redefined and renamed,true
+60301,News agency activities,renumbered,false
+60302,Operation of social network sites and other content distribution activities (except publishing),new,true
+61010,Telecommunications network operation,new,true
+61020,Telecommunications resellers/third party telecommunications providers,new,true
+61090,Other telecommunication services,redefined and renumbered and renamed,true
+62011,Development of software and applications (except games and cybersecurity),redefined,true
+62012,Development of computer games,redefined,true
+62013,Development of software for cybersecurity,no change,false
+62021,Information technology consultancy (except cybersecurity),no change,false
+62022,Information technology cybersecurity consultancy,no change,false
+62023,Computer facilities management activities,no change,false
+62090,Other information technology and computer service activities,renamed,false
+63111,Data centres,redefined,true
+63112,Hosting services by non-data centres,redefined,true
+63119,"Data analytics, processing, hosting and related activities n.e.c.",redefined and renamed,true
+63201,Online marketplaces operating on a fee or commission basis for goods and food sold by third-party; Online marketplaces operating on a fee or commission basis for food delivery services,redefined and renamed,true
+63202,Online marketplaces operating on a fee or commission basis for health services provided by third-party,redefined and renamed,true
+63203,Online marketplaces operating on a fee or commission basis for education services provided by third-party,redefined and renamed,true
+63204,Online marketplaces operating on a fee or commission basis for travel and accommodation services provided by third-party,redefined and renamed,true
+63205,Online marketplaces operating on a fee or commission basis for real estate services provided by third-party,redefined and renamed,true
+63209,Online marketplaces operating on a fee or commission basis for other services provided by third-party,redefined and renamed,true
+63901,Internet search engines,redefined and renumbered,true
+63909,Other information service activities n.e.c.,redefined,true
+64110,Central bank,redefined,true
+64120,Full banks,no change,false
+64130,Wholesale banks,no change,false
+64140,Merchant banks,no change,false
+64150,Finance companies (with deposit taking functions),no change,false
+64201,Holding companies of firms engaged in financial and insurance activities,redefined and renamed,true
+64202,Holding companies of firms engaged in non-financial and insurance activities,redefined and renamed,true
+64300,"Trusts, funds and similar financial entities (except those with rental income)",redefined and renamed,true
+64910,Financial leasing companies,redefined,true
+64921,Thrift and loan societies and credit associations,no change,false
+64922,Credit card services,no change,false
+64923,Mutual benefits organisations,no change,false
+64924,Money-lending,no change,false
+64925,Pawnbrokerage,no change,false
+64929,Other credit granting n.e.c.,redefined and renamed,true
+64991,Factoring companies,no change,false
+64992,Representative offices of foreign banks,no change,false
+64993,Remittance services,no change,false
+64994,Treasury centres,no change,false
+64999,Other financial service activities n.e.c. (except insurance and pension funding activities),redefined and renamed,true
+65110,Life insurance,redefined,true
+65121,Marine insurance,redefined,true
+65122,Captive insurance,no change,false
+65123,"Import, export and credit insurance",redefined,true
+65124,"General insurance (except marine and import, export and credit insurance)",redefined,true
+65201,Life reinsurance,no change,false
+65202,General reinsurance,no change,false
+65300,Provident funding and pension funding,new,true
+66110,Securities and commodities exchange,redefined,true
+66121,"Stock, share and bond brokers and dealers",no change,false
+66122,Foreign exchange brokers and dealers,redefined,true
+66123,Gold bullion brokers and dealers,no change,false
+66124,Commodity and futures brokers and dealers (except gold),redefined and renamed,true
+66125,Carbon credit brokers/traders,no change,false
+66126,Money-changing services,no change,false
+66129,Security dealings and commodity contracts brokerage activities n.e.c.,redefined,true
+66191,"Trustee, fiduciary and custody services",redefined and renamed,true
+66192,Corporate finance advisory services,redefined,true
+66193,Clearing and settlement of financial instruments,no change,false
+66194,Activities auxiliary to fund management activities,renamed,false
+66195,Transaction/payment processing services,redefined,true
+66199,Other activities auxiliary to financial service activities n.e.c.,redefined and renamed,true
+66210,Risk and damage evaluation,redefined and renamed,true
+66221,Insurance agencies and agents,redefined and renamed,true
+66222,Insurance brokers,no change,false
+66291,Representative offices of foreign insurers and professional reinsurers,no change,false
+66292,Captive managers,no change,false
+66299,Other activities auxiliary to insurance and pension funding n.e.c.,renamed,false
+66301,Traditional/long-only asset/portfolio management,no change,false
+66302,Hedge fund management,no change,false
+66303,Property fund/REIT management,renamed,false
+66304,Private equity firms,no change,false
+66305,Venture capital activities,no change,false
+66306,Single/multiple family offices activities,renamed,false
+66307,Private debt funds,no change,false
+66309,Fund management activities n.e.c.,redefined,true
+68101,Real estate developers,redefined,true
+68102,Operating of serviced apartments,no change,false
+68103,"Letting and operating of self-owned or leased real estate property (except food courts, hawker centres, coffee shops and canteens)",redefined and renamed,true
+68104,"Letting and operating of self-owned or leased food courts, hawker centres, coffee shops and canteens (with mainly rental income)",redefined and renamed,true
+68105,Collective portfolio investment funds with rental income,no change,false
+68106,Management of self-owned strata titled property,renamed,false
+68201,Real estate agencies and valuation services,redefined,true
+68202,Town councils,no change,false
+68203,"Residential, commercial and industrial real estate management (except town councils)",redefined and renamed,true
+68209,Real estate activities on a fee or commission basis n.e.c.,redefined and renamed,true
+69101,Legal activities,renamed,false
+69102,Arbitration and mediation services,renamed,false
+69201,"Accounting, auditing and tax consultancy services",redefined and renamed,true
+69202,Book-keeping services,renamed,false
+70101,Activities of head and regional head offices; Centralised administrative offices and subsidiary management offices,redefined,true
+70102,Business representative offices,no change,false
+70201,Management consultancy services,no change,false
+70202,Management consultancy services for healthcare organisations,no change,false
+70203,Management consultancy services for hotels,no change,false
+70204,Human resource consultancy services,no change,false
+70205,"Public relations, marketing and brand consultancy services",no change,false
+70206,"Port, shipping and maritime-related consultancy services",no change,false
+70209,Management consultancy services n.e.c.,redefined,true
+71111,Architectural services,redefined,true
+71112,Landscape design and landscape architecture,redefined,true
+71113,Quantity surveying services,redefined,true
+71114,Land surveying services,redefined,true
+71119,Other surveying services n.e.c.,redefined and renamed,true
+71121,General building engineering design and consultancy services,redefined,true
+71122,Process and industrial plant engineering design and consultancy services,redefined,true
+71123,Engineering design and consultancy services in energy management and clean energy systems,redefined,true
+71124,Environmental engineering design and consultancy services (except clean energy),redefined,true
+71125,Infrastructure engineering design and consultancy services,redefined,true
+71126,"Engineering design and consultancy services supporting mining, oil and gas extraction and offshore exploration activities",redefined,true
+71129,Engineering design and consultancy activities n.e.c.,redefined,true
+71200,Technical testing and analysis services; certification of products and services,redefined and renamed,true
+72101,Research and experimental development on biotechnology (except medical and veterinary science),redefined and renamed,true
+72102,Research and experimental development on electronics (except medical and veterinary science),redefined and renamed,true
+72103,Research and experimental development on chemicals (except medical and veterinary science),renamed,false
+72104,Research and experimental development on engineering,no change,false
+72105,Research and experimental development on environment and clean technologies (except biotechnology),renamed,false
+72106,Research and experimental development on medical and veterinary sciences,redefined and renamed,true
+72109,Research and experimental development on natural sciences n.e.c.,redefined,true
+72200,Research and experimental development on social sciences and humanities,redefined,true
+73100,Advertising activities,redefined,true
+73200,Market research and public opinion polling,redefined,true
+74111,Electronics-related industrial design services,redefined,true
+74112,Transport-related industrial design services,redefined,true
+74113,Furniture design services,redefined,true
+74119,Industrial design activities n.e.c.,redefined,true
+74191,Interior design services,no change,false
+74192,Art and graphic design services,no change,false
+74193,Fashion and accessories design services,renamed,false
+74194,Exhibition stand design services,no change,false
+74199,Other specialised design activities n.e.c.,no change,false
+74200,Photographic activities,redefined,true
+74901,Translation services,redefined,true
+74902,Brokerage and consultancy services of intellectual property assets,redefined,true
+74903,Agrotechnology consultancy services,no change,false
+74904,Sustainability consultancy services,redefined and renamed,true
+74905,"Agents for artistes, athletes, models and other performers",no change,false
+74909,"Other professional, scientific and technical activities n.e.c.",redefined,true
+75000,Veterinary activities,redefined,true
+77101,Renting and leasing of private cars without driver,renamed,false
+77102,Renting and leasing of bicycles and inline/roller skates,no change,false
+77109,Renting and leasing of land transport equipment without driver n.e.c. (except cars),redefined and renamed,true
+77210,Renting and leasing of recreational and sports goods,redefined,true
+77291,"Renting and leasing of furniture, utensils and electronic equipment for household use",redefined,true
+77292,Renting of costumes and other attire,redefined and renamed,true
+77299,Renting and leasing of other personal and household goods n.e.c.,redefined and renamed,true
+77310,Renting of water transport equipment and floating structures without operator,redefined and renamed,true
+77320,Renting of air transport equipment without operator,redefined and renamed,true
+77330,Renting of construction and civil engineering machinery and equipment without operator,renamed,false
+77341,Renting of computers and peripheral equipment without operator,renamed,false
+77342,Renting of office machinery and equipment without operator,renamed,false
+77391,Renting and leasing of professional radio and television sets and sound reproducing and recording equipment without operator,renamed,false
+77392,Renting of industrial machinery and equipment without operator,redefined and renamed,true
+77399,"Renting of other machinery, equipment and tangible goods without operator n.e.c.",redefined and renamed,true
+77400,Leasing of non-financial intangible assets,redefined and renamed,true
+78101,IT manpower contracting services,no change,false
+78102,Manpower contracting services (except IT manpower),renamed,false
+78103,Domestic worker employment placement agencies,renamed,false
+78104,Employment agencies (except domestic worker employment placement agencies),redefined and renamed,true
+78300,Management of human resource functions,no change,false
+79101,Travel agencies and tour operators (mainly inbound),redefined,true
+79102,Travel agencies and tour operators (mainly outbound),redefined,true
+80100,Private security activities,redefined,true
+80200,Detective and investigation activities,no change,false
+81211,General cleaning services (except household cleaning),renamed,false
+81212,Domestic/household cleaning services,renamed,false
+81291,Pest control services not in connection with agriculture,no change,false
+81292,"Cleaning, maintenance and/or treatment of swimming pools, spa pools, water playgrounds and fountains",redefined and renamed,true
+81299,Other cleaning services n.e.c.,redefined and renamed,true
+81300,Landscape service activities (except landscape design and architecture),redefined and renamed,true
+82110,Office administrative services on a fee or contract basis,renamed,false
+82191,Stenographic and secretarial services,no change,false
+82192,Duplicating and photo-copying services,no change,false
+82199,Other specialised office support activities n.e.c.,redefined,true
+82200,Call centres,redefined,true
+82301,Exhibition organisers,redefined,true
+82302,Convention/conference/corporate meeting organisers,redefined and renamed,true
+82303,"Event organisers (except concerts, sports/fitness event organisers and wedding planners)",redefined and renamed,true
+82304,Exhibition stand contractors,no change,false
+82305,Concert organisers,new,true
+82911,Debt collection services,redefined,true
+82912,Credit rating agencies,no change,false
+82920,Packaging activities,redefined,true
+82991,Activities of auction houses,no change,false
+82999,Other business support service activities,redefined and renamed,true
+84110,"Executive, legislative and other general public administration",redefined and renamed,true
+84120,"Public administration of economic, social and environmental programmes",redefined and renamed,true
+84210,Foreign affairs,redefined,true
+84221,Armed forces,no change,false
+84229,Defence activities n.e.c.,redefined,true
+84231,Judiciary and related services,no change,false
+84232,Police,no change,false
+84233,Prisons,no change,false
+84234,"Other places of detention, correction and rehabilitation",redefined,true
+84235,Civil defence,redefined,true
+84239,Public order and safety activities n.e.c.,redefined,true
+85100,Pre-primary education; child care with pre-primary education services,redefined and renumbered and renamed,true
+85200,Primary education,renumbered and renamed,false
+85310,Secondary schools; combined primary and secondary schools,renumbered and renamed,false
+85320,Technical and vocational (secondary and post-secondary non-tertiary) education,renumbered and renamed,false
+85331,Junior colleges and centralised pre-university institutes (post-secondary non-tertiary); combined secondary schools and post-secondary non-tertiary schools,renumbered and renamed,false
+85332,Commercial schools offering general secondary and post-secondary non-tertiary education programmes,renumbered,false
+85340,International and foreign system schools,renumbered,false
+85350,Schools for special needs,renumbered,false
+85360,Specialised education schools,renumbered,false
+85401,Polytechnics,renumbered,false
+85402,Universities,renumbered,false
+85403,Teachers' training institute,renumbered,false
+85404,Commercial schools offering tertiary education programmes,redefined and renumbered and renamed,true
+85501,"Training courses for construction, real estate, security and investigation services, cleaning, landscaping, waste management and pest management",renumbered,false
+85502,"Training courses for healthcare, education, community and social services",renumbered,false
+85503,"Training courses for food and beverage, retail and accommodation, tour operators, travel agencies and travel-related reservation services",redefined and renumbered,true
+85504,Training courses for manufacturing,renumbered,false
+85505,"Training courses for information and communications, finance and professional services",redefined and renumbered,true
+85506,"Training courses for wholesale trade, logistics and transport",redefined and renumbered,true
+85507,Training courses for sports and games,redefined and renumbered,true
+85508,"Training courses for music, dancing, art, speech and drama",renumbered,false
+85509,Training courses n.e.c.,redefined and renumbered,true
+85601,Student recruitment agencies,renumbered,false
+85602,Examination and accreditation agencies for education services,renumbered,false
+85609,Educational support services n.e.c.,redefined and renumbered and renamed,true
+86101,Acute hospitals,no change,false
+86102,Community hospitals,no change,false
+86109,Hospital activities n.e.c.,redefined and renamed,true
+86201,Clinics and other general medical services (Western),no change,false
+86202,Clinics and other general medical services (Non-Western),no change,false
+86203,Specialised medical services,redefined and renamed,true
+86204,Dental services,redefined,true
+86901,Medical laboratories,renamed,false
+86902,Medical diagnostic imaging centres,renamed,false
+86903,Ambulance and medical evacuation services,no change,false
+86904,Home healthcare services,no change,false
+86905,Dialysis services,no change,false
+86909,Other health services n.e.c.,renamed,false
+87010,Nursing and personal care facilities,redefined and renamed,true
+87021,Residential care services for the elderly,renamed,false
+87022,Residential care services for children,renamed,false
+87029,Other residential care services n.e.c.,redefined,true
+88101,Social services for the elderly,redefined and renamed,true
+88102,Social services for persons with disabilities,redefined and renamed,true
+88911,Infant care services; child minding services for pre-school children,redefined and renamed,true
+88912,Student care services; child minding services for school-going children,redefined and renamed,true
+88913,Social services for children and youths,redefined and renamed,true
+88919,"Social services without accommodation for children, youth and families n.e.c.",redefined,true
+88920,Community development councils,redefined and renamed,true
+88991,Job training and vocational rehabilitation services,no change,false
+88992,Charitable and other supporting activities aimed at humanitarian work,no change,false
+88999,Other social services without accommodation n.e.c.,redefined,true
+90110,Literary creation and musical composition activities,new,true
+90120,Visual arts creation activities,new,true
+90190,Other arts creation activities,new,true
+90201,Production of live theatrical presentations,redefined and renumbered and renamed,true
+90202,"Orchestras, musical bands, choirs and dance performance activities",redefined and renumbered and renamed,true
+90209,Activities of performing arts n.e.c.,new,true
+90310,Arts facilities/venue operation,redefined and renumbered and renamed,true
+90390,Other support activities to arts and performing arts,new,true
+91100,Libraries and archives activities,redefined and renumbered,true
+91201,Museums,redefined and renumbered,true
+91209,Operation of historical sites and buildings n.e.c.,redefined and renumbered and renamed,true
+91300,"Conservation, restoration and other support activities for cultural heritage",new,true
+91400,Botanical and zoological gardens and nature reserves activities (except landscaping and nature tours),redefined and renumbered and renamed,true
+92001,Horse-racing and other betting activities,redefined,true
+92002,Casinos,no change,false
+93111,Fitness centres and gymnasiums,redefined,true
+93112,Sports/fitness event organisers,new,true
+93119,Operation of sports facilities n.e.c.,redefined and renamed,true
+93120,Activities of sports clubs/associations and related activities,redefined,true
+93201,"Amusement theme parks, adventure and family attractions",redefined and renamed,true
+93202,"Game arcade, online game aggregator, LAN game operators and gaming centres",redefined,true
+93203,"Night clubs, discotheques, dance clubs and karaoke lounges",no change,false
+93204,Recreation clubs,renamed,false
+93209,Other amusement and recreation activities n.e.c.,redefined and renamed,true
+94110,Activities of business and employers' membership organisations,no change,false
+94120,Activities of professional membership organisations,redefined and renamed,true
+94200,Activities of trade unions and platform work associations,redefined and renamed,true
+94911,Churches,no change,false
+94912,Mosques,no change,false
+94913,Buddhist/Taoist temples,no change,false
+94914,Hindu/Sikh temples,no change,false
+94919,Activities of religious organisations n.e.c.,no change,false
+94920,Activities of political organisations,no change,false
+94991,"Philanthropic trusts, foundations and related activities",no change,false
+94992,Ethnic associations,renamed,false
+94993,"Associations for hobbies, recreational, cultural and extra-curricular activities",redefined and renamed,true
+94994,Student/alumni bodies and related associations,redefined and renamed,true
+94995,Organisations for the protection of the environment and animals,no change,false
+94996,Community and grassroots organisations,new,true
+94999,Activities of other membership organisations n.e.c.,redefined,true
+95110,"Repair and maintenance of computer hardware, data processing equipment and computer peripherals",no change,false
+95120,Repair of communications equipment,renamed,false
+95210,Repair of audio and video equipment,redefined and renamed,true
+95220,Repair of domestic electrical/electronic appliances (except audio and video equipment),renamed,false
+95230,Repair of footwear and leather goods,no change,false
+95240,"Repair and restoration of cabinets, furniture, upholstery, window shades and other fixtures",no change,false
+95291,Repair of bicycles and tricycles,no change,false
+95292,Repair of watches and clocks,no change,false
+95293,Repair of jewellery,no change,false
+95299,Repair of other personal and household goods n.e.c.,redefined and renamed,true
+95301,Repair and maintenance of motor vehicles,renamed,false
+95302,Car washing and related services,no change,false
+95303,Motor vehicles inspection and valuation services,renamed,false
+96011,Laundry and dry cleaning services (except self-operated laundries),no change,false
+96012,Self-operated laundries,no change,false
+96021,Hairdressing salons/shops,renamed,false
+96022,Beauty salons and spas,renamed,false
+96023,Manicure and pedicure services,no change,false
+96024,Massage parlours and foot reflexology,no change,false
+96029,Beauty and other personal care services n.e.c.,renamed,false
+96030,Funeral and related activities,redefined and renamed,true
+96040,Wedding and related activities,renamed,false
+96091,"Friendship, match-making and dating services",no change,false
+96092,Social escort services,no change,false
+96093,"Astrology, palmistry and other fortune telling services",no change,false
+96094,Training of pets,redefined and renamed,true
+96095,Care services for pets and animals,no change,false
+96099,Other personal service activities n.e.c.,renamed,false
+97001,Activities of households as employers of domestic workers,redefined,true
+97002,Activities of households as employers of other domestic personnel,redefined and renamed,true
+99010,Foreign embassies and trade representative offices,no change,false
+99020,Foreign armed forces,redefined,true
+99090,Other extra-territorial organisations and bodies,no change,false

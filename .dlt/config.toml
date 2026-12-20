@@ -1,0 +1,14 @@
+# dlt configuration
+# This file contains non-sensitive parameters
+# Can be safely committed to git
+
+# Clean up staging tables after successful load
+[load]
+truncate_staging_dataset = true
+
+# Example source configuration:
+# [sources.google_ads]
+# start_date = "2024-01-01"
+#
+# [sources.facebook_ads]
+# start_date = "2024-01-01"

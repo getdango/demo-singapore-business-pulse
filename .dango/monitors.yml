@@ -1,0 +1,95 @@
+# Alerts when a figure moves more than expected in a week.
+#
+# Dango checks the raw tables by itself after each sync of their source. The ones on marts run with
+# `dango monitor run`, or from the Monitoring page.
+enabled: true
+monitors:
+- name: singstat_datasets_row_count
+  source_table: raw_singstat.datasets
+  value_expression: COUNT(*)
+  compare: week_over_week
+  alert_threshold: 25.0
+  drill_down: []
+- name: singstat_observations_row_count
+  source_table: raw_singstat.observations
+  value_expression: COUNT(*)
+  compare: week_over_week
+  alert_threshold: 10.0
+  drill_down: []
+- name: acra_entities_row_count
+  source_table: raw_acra.entities
+  value_expression: COUNT(*)
+  compare: week_over_week
+  alert_threshold: 5.0
+  drill_down: []
+- name: acra_files_row_count
+  source_table: raw_acra.files
+  value_expression: COUNT(*)
+  compare: week_over_week
+  alert_threshold: 1.0
+  drill_down: []
+- name: mom_job_vacancies_row_count
+  source_table: raw_mom.job_vacancies
+  value_expression: COUNT(*)
+  compare: week_over_week
+  alert_threshold: 10.0
+  drill_down: []
+- name: mom_job_vacancy_rates_row_count
+  source_table: raw_mom.job_vacancy_rates
+  value_expression: COUNT(*)
+  compare: week_over_week
+  alert_threshold: 10.0
+  drill_down: []
+- name: mom_retrenchments_row_count
+  source_table: raw_mom.retrenchments
+  value_expression: COUNT(*)
+  compare: week_over_week
+  alert_threshold: 10.0
+  drill_down: []
+- name: ura_commercial_rental_index_row_count
+  source_table: raw_ura.commercial_rental_index
+  value_expression: COUNT(*)
+  compare: week_over_week
+  alert_threshold: 10.0
+  drill_down: []
+- name: gazette_documents_row_count
+  source_table: raw_gazette.documents
+  value_expression: COUNT(*)
+  compare: week_over_week
+  alert_threshold: 10.0
+  drill_down: []
+- name: gazette_struck_off_row_count
+  source_table: raw_gazette.struck_off
+  value_expression: COUNT(*)
+  compare: week_over_week
+  alert_threshold: 10.0
+  drill_down: []
+- name: live_businesses
+  source_table: marts.fct_industry_monthly
+  value_expression: MAX(active_estimate)
+  filter: is_latest AND level = 'economy'
+  compare: week_over_week
+  alert_threshold: 3.0
+  drill_down: []
+- name: openings_12_months
+  source_table: marts.fct_industry_monthly
+  value_expression: SUM(openings_12m)
+  filter: is_latest AND level = 'sector'
+  compare: week_over_week
+  alert_threshold: 5.0
+  drill_down:
+  - industry
+- name: late_filing_share
+  source_table: marts.fct_stress
+  value_expression: MAX(late_share)
+  filter: is_latest AND level = 'economy'
+  compare: week_over_week
+  alert_threshold: 15.0
+  drill_down: []
+- name: unusual_changes
+  source_table: marts.fct_insights
+  value_expression: COUNT(*)
+  compare: week_over_week
+  alert_threshold: 40.0
+  drill_down:
+  - kind

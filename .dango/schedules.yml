@@ -1,0 +1,58 @@
+# When data is loaded and checked. Times are Singapore time.
+#
+# They run only while Dango is running. If a run was missed, for example because the laptop was
+# asleep, Dango runs it once when it starts again.
+#
+# Write weekdays as names (mon), which can't be misread.
+#
+# `sync` loads a source, then rebuilds only the tables that depend on it. ACRA and the Gazette
+# skip anything that hasn't changed, so checking often is cheap.
+
+schedules:
+  # Published mid-month. Checked daily, so a new month is picked up within a day.
+  - name: acra_daily
+    type: sync
+    cron: "0 5 * * *"
+    timezone: Asia/Singapore
+    sources: [acra]
+    timeout_minutes: 90
+    notify_on: [failure, stale]
+
+  # Openings and closures come out early in the month, sales about the 5th to 7th.
+  - name: singstat_daily
+    type: sync
+    cron: "0 7 * * *"
+    timezone: Asia/Singapore
+    sources: [singstat]
+    timeout_minutes: 30
+    notify_on: [failure, stale]
+
+  - name: gazette_weekly
+    type: sync
+    cron: "0 8 * * mon"
+    timezone: Asia/Singapore
+    sources: [gazette]
+    timeout_minutes: 60
+    notify_on: [failure]
+
+  # Quarterly figures, so once a week is plenty.
+  - name: mom_ura_weekly
+    type: sync
+    cron: "30 8 * * mon"
+    timezone: Asia/Singapore
+    sources: [mom, ura]
+    timeout_minutes: 30
+    notify_on: [failure]
+
+  # Fails if a publisher is late with its next update.
+  - name: data_age_daily
+    type: script
+    cron: "0 9 * * *"
+    timezone: Asia/Singapore
+    script_path: check_data_age.py
+    timeout_minutes: 10
+    notify_on: [failure]
+
+notifications:
+  # Our syncs run daily or weekly, so a day's gap is normal. Add a webhook here to get alerts.
+  stale_threshold_hours: 50

@@ -1,0 +1,9 @@
+# What each script may do. Scripts not listed here can only read the warehouse.
+scripts:
+  - path: check_data_age.py
+    warehouse: read
+    timeout_seconds: 600
+  # Needs write access to restore a backup, and to wait for a running sync.
+  - path: history_backup.py
+    warehouse: write
+    timeout_seconds: 1200

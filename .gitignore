@@ -1,0 +1,91 @@
+# dlt credentials (sensitive)
+.dlt/secrets.toml
+.dlt/*.db
+
+# Dango
+.dango/state/
+.dango/logs/
+.dango/auth.db
+.dango/metabase.yml
+.dango/backups/
+dango-backup-*
+.dango/metabase.yml*
+.dango/credentials
+.dlt/.encryption_key
+.env*.backup
+.env*.tmp
+.dlt/*.tmp
+.dango/dev/
+.dango/snapshots/
+.dango/*.pid
+.dango/*.log
+.dango/auth.yml
+.dango/dbt_model_status.json
+.dango/history/
+.dango/metabase_telemetry_state
+data/
+metabase-data/
+metabase-plugins/
+metabase.db/
+dashboards/
+*.db
+*.db-shm
+*.db-wal
+*.duckdb
+*.duckdb.wal
+
+# dlt
+.dlt/secrets.toml
+.dlt/*.db
+dbt/.user.yml
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+dbt/profiles.yml
+
+# Auto-generated
+.dango/monitors.yml
+requirements.txt
+COMPATIBILITY.md
+SCALABILITY.md
+.github/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.local
+secrets/
+*.key
+
+# Project-specific: never commit
+.local/
+raw-archive/
+backups/
+__marimo__/
+
+# Written by us, so keep them in git (Dango ignores both by default)
+!.dango/monitors.yml
+!requirements.txt
+# Our dashboards are files in scripts/dashboards/. Dango ignores any folder called dashboards
+!scripts/dashboards/

@@ -1,0 +1,164 @@
+name: 1. This month
+description: Start here. What changed across Singapore's industries in the latest month of data.
+
+filters:
+  - {id: sector, name: Sector, choices: sectors, default: All industries}
+
+cards:
+  - place: [0, 0, 24, 3]
+    text: |
+      # Where is business getting easier or harder in Singapore?
+
+      **Orange is harder and blue is easier** than a year ago. More businesses is harder when they outgrow demand. Select a sector or **See why** for the detail, and use it to decide what to ask, not what to do.
+
+  - title: What does this month show?
+    place: [0, 3, 14, 8]
+    display: table
+    note: Written from the figures below. Getting harder and easier compare how many measures moved each way, all counted equally, so they show direction and not how hard a sector is.
+    sql: |
+      select topic as "Topic", summary as "In short"
+      from marts.fct_month_summary
+      order by position
+    settings:
+      table.column_widths: [115, 480]
+      column_settings: {'["name","In short"]': {text_wrapping: true}}
+
+  - title: Key numbers
+    place: [14, 3, 10, 8]
+    display: table
+    note: Openings and closures are 12-month totals. Businesses is an estimate, worked back from today's register. The change in closures covers only the months that are fair to compare, because ACRA's figures were distorted from December 2024 to June 2025. The 12-month total also includes a clean-up in March 2026. Filing late is the share of live companies with an overdue annual filing, saved since November 2026.
+    sql: |
+      with latest as (
+          select * from marts.fct_industry_monthly
+          where is_latest and industry = {{sector}} and level in ('economy', 'sector')
+      )
+      select 'Opened in 12 months' as "Measure", format('{:,}', openings_12m::int) as "Latest",
+          printf('%+d%%', round(100 * openings_change)::int) as "Over a year"
+      from latest
+      union all
+      select 'Closed in 12 months', format('{:,}', closures_12m::int), case
+              when closures_change is null then 'no fair comparison'
+              when closures_compared < 100 then 'too few to say'
+              else printf('%+d%%', round(100 * closures_change)::int) || ' over ' || closures_months || ' months'
+          end
+      from latest
+      union all
+      select 'Businesses', format('{:,}', active_estimate::int), printf('%+d%%', round(100 * active_change)::int) from latest
+      union all
+      select 'Companies filing late', printf('%.1f%%', 100 * late_share), 'from Nov 2027'
+      from marts.fct_stress
+      where is_latest and industry = {{sector}} and level in ('economy', 'sector')
+    settings:
+      table.column_widths: [170, 85, 160]
+
+  - title: Where is it getting easier or harder?
+    place: [0, 11, 24, 15]
+    display: table
+    link: {column: Sector, to: 2. One industry, filter: industry, using: Sector}
+    note: Profit is operating surplus, in current prices. Latest 12 months against the 12 before. Sectors with the most measures getting harder come first. Demand is sales for retail and F&B and real GDP elsewhere, both after inflation. More businesses counts as harder only when their number grows at least 2 points faster than that. Closures compare only the months that are fair to compare. Labour is labour cost per unit of output. Vacancies are the change in percentage points. Fewer make hiring easier, but can also mean weak demand. Changes under 2% count as little change (10% for closures, 0.2 points for vacancies). Blank means no figure for that sector.
+    sql: |
+      select
+          industry as "Sector",
+          max(change_text || case direction when 'little change' then '' else ' ' || direction end)
+              filter (where measure = demand_measure) as "Demand",
+          max(change_text || case direction when 'little change' then '' else ' ' || direction end)
+              filter (where measure = 'operating_surplus') as "Profit",
+          max(change_text || case direction when 'little change' then '' else ' ' || direction end)
+              filter (where measure = 'businesses') as "Businesses",
+          max(change_text || case direction when 'little change' then '' else ' ' || direction end)
+              filter (where measure = 'closures' and direction <> 'too few to say') as "Closures",
+          max(change_text || case direction when 'little change' then '' else ' ' || direction end)
+              filter (where measure = 'unit_labour_cost') as "Labour",
+          max(replace(change_text, ' points', '') || case direction when 'little change' then '' else ' ' || direction end)
+              filter (where measure = 'vacancy_rate') as "Vacancies"
+      from marts.fct_industry_conditions
+      inner join (
+          select industry_id, demand_measure, harder - easier as balance from marts.fct_industry_position
+      ) using (industry_id)
+      where level = 'sector' and sector_id <> 'other'
+      group by industry
+      order by max(balance) desc, industry
+    settings:
+      table.column_widths: [138, 94, 94, 104, 94, 94, 96]
+      column_settings: {'["name","Sector"]': {text_wrapping: true}}
+      table.column_formatting:
+        - {columns: [Demand, Profit, Businesses, Closures, Labour, Vacancies], type: single, operator: contains, value: harder, color: '#f47230', highlight_row: false}
+        - {columns: [Demand, Profit, Businesses, Closures, Labour, Vacancies], type: single, operator: contains, value: easier, color: '#257de0', highlight_row: false}
+
+  - place: [0, 26, 24, 2]
+    text: |
+      **What changed:** industries moving well away from the rest of the economy. A *change of label* may only mean businesses are choosing a new industry code.
+
+  - title: What's new this month?
+    place: [0, 28, 24, 12]
+    display: table
+    link: {column: Detail, to: 2. One industry, filter: industry, using: Industry}
+    note: Industries moving well away from the rest of the economy for the first time in at least six months. Earlier years use the industry each business lists today, which is why a new code can have figures from a year ago.
+    sql: |
+      select headline as "What changed", what_happened as "The figures", what_to_check as "What to check", 'See why' as "Detail", industry as "Industry"
+      from marts.fct_insights
+      where state = 'new' and {{sector}} in ('All industries', sector)
+      union all
+      select 'Nothing new', 'No industry here moved far enough from the rest of the economy this month to be flagged.', '', '', 'All industries'
+      where not exists (
+          select 1 from marts.fct_insights where state = 'new' and {{sector}} in ('All industries', sector)
+      )
+    settings:
+      table.columns:
+        - {name: What changed, enabled: true}
+        - {name: The figures, enabled: true}
+        - {name: What to check, enabled: true}
+        - {name: Detail, enabled: true}
+        - {name: Industry, enabled: false}
+      table.column_widths: [130, 240, 255, 75]
+      column_settings:
+        '["name","What changed"]': {text_wrapping: true}
+        '["name","The figures"]': {text_wrapping: true}
+        '["name","What to check"]': {text_wrapping: true}
+
+  - title: What's still going on?
+    place: [0, 40, 24, 12]
+    display: table
+    link: {column: Detail, to: 2. One industry, filter: industry, using: Industry}
+    note: Changes first flagged in an earlier month, over 12 months unless it says otherwise. All is the same change across all industries, and Before is a year earlier. Sales show the index, not a count. Mostly in names the kind of business behind most of a change in openings, where one stands out. Fair closure comparisons only became possible again in September 2026, so closure flags can't start earlier than that.
+    sql: |
+      select
+          industry as "Industry", kind || case when kind like 'closures%' then ', ' || months_compared || ' months' else '' end as "Change", change as "Size", economy_change as "All",
+          value_now as "Now", value_before as "Before",
+          strftime(since, '%b %Y') as "Since",
+          concat_ws(' ', driver, case codes_check when 'may be new codes' then '(may be a change of label)' end) as "Mostly in",
+          'See why' as "Detail"
+      from (
+          select * from marts.fct_insights
+          where state = 'continuing' and {{sector}} in ('All industries', sector)
+          order by position
+      )
+      union all
+      select 'Nothing ongoing here', null, null, null, null, null, null, null, null
+      where not exists (
+          select 1 from marts.fct_insights where state = 'continuing' and {{sector}} in ('All industries', sector)
+      )
+    settings:
+      table.column_widths: [125, 85, 60, 55, 65, 70, 80, 100, 70]
+      column_settings:
+        '["name","Industry"]': {text_wrapping: true}
+        '["name","Change"]': {text_wrapping: true}
+        '["name","Mostly in"]': {text_wrapping: true}
+        '["name","Size"]': {number_style: percent, decimals: 0}
+        '["name","All"]': {number_style: percent, decimals: 0}
+        '["name","Now"]': {decimals: 0}
+        '["name","Before"]': {decimals: 0}
+
+  - title: How recent is the data?
+    place: [0, 52, 24, 8]
+    display: table
+    note: Covers is the newest period in the data, and Out on is when it was published. Next by is our own estimate, not an official release date. The newest figures can still be revised, and ACRA's newest month usually has a few percent fewer registrations than SingStat's.
+    sql: |
+      select source as "Source", used_for as "Used for", covers_up_to as "Covers", strftime(published_on, '%-d %b') as "Out on",
+          strftime(next_expected_by, '%-d %b %Y') as "Next by",
+          case when next_expected_by < current_date then 'Late' else 'Up to date' end as "Status"
+      from marts.fct_data_dates
+      order by position
+    settings:
+      table.column_widths: [160, 170, 85, 80, 110, 95]
+      column_settings: {'["name","Source"]': {text_wrapping: true}, '["name","Used for"]': {text_wrapping: true}}

@@ -1,0 +1,168 @@
+version: 2
+models:
+- name: int_entities_tracked
+  description: 'The fields the change log follows, for every entity in ACRA''s latest
+    release. Values are as published, with "na" and blanks turned into null.
+
+    '
+  columns:
+  - name: uen
+    description: Unique Entity Number, ACRA's identifier for the business.
+    data_tests:
+    - not_null
+    - unique
+  - name: entity_name
+    description: Registered name. Keep it inside the warehouse; no dashboard names
+      a business.
+  - name: entity_type
+    description: Legal form, such as Local Company or Sole Proprietorship/ Partnership.
+  - name: entity_status
+    description: ACRA's own status wording, such as Live Company or Struck Off.
+  - name: primary_ssic_code
+    description: Main industry code (SSIC), five digits, as text.
+  - name: postal_code
+    description: Postal code of the registered address, which may not be where the
+      business trades.
+  - name: data_month
+    description: First day of the last month the release covers in full.
+  - name: published_at
+    description: When ACRA published the file this entity came from.
+- name: int_entity_versions
+  description: 'The change log of ACRA''s register. One row when an entity is first
+    seen, and one each time its name, type, status, industry or postal code changes.
+    Rows are only ever added. ACRA publishes only the latest register, so this can''t
+    be rebuilt.
+
+    '
+  data_tests:
+  - one_row_per_entity_and_release
+  - latest_version_matches_register:
+      arguments:
+        register: ref('int_entities_tracked')
+  - no_entities_missing_from_register:
+      arguments:
+        register: ref('int_entities_tracked')
+      config:
+        severity: warn
+  columns:
+  - name: uen
+    description: Unique Entity Number, ACRA's identifier for the business.
+    data_tests:
+    - not_null
+  - name: data_month
+    description: First day of the month whose release first showed these values.
+    data_tests:
+    - not_null
+  - name: published_at
+    description: When ACRA published the file these values came from.
+    data_tests:
+    - not_null
+  - name: change_type
+    description: 'baseline (in the first release loaded), added (first seen in a later
+      release) or changed (a tracked field differs from the entity''s previous row).
+
+      '
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - baseline
+          - added
+          - changed
+  - name: changed_fields
+    description: 'Which fields changed, separated by commas: name, type, status, industry,
+      postal code. Empty unless change_type is changed.
+
+      '
+  - name: entity_name
+    description: Registered name from this release on. Keep it inside the warehouse.
+  - name: entity_type
+    description: Legal form from this release on.
+  - name: entity_status
+    description: ACRA's own status wording from this release on.
+  - name: primary_ssic_code
+    description: Main industry code (SSIC) from this release on.
+  - name: postal_code
+    description: Registered postal code from this release on.
+  - name: recorded_at
+    description: When this row was added to the log.
+- name: int_filing_due_months
+  description: 'Each month''s count of ACRA entities by the month their next annual
+    filing is due, by industry, legal form and status. One set of rows is saved per
+    ACRA release. ACRA publishes only the latest register, so a month that isn''t
+    saved can''t be rebuilt.
+
+    '
+  data_tests:
+  - one_row_per:
+      arguments:
+        columns:
+        - data_month
+        - entity_type
+        - entity_status
+        - primary_ssic_code
+        - due_month
+  - saved_counts_match_register:
+      arguments:
+        register: ref('stg_acra__entities')
+  columns:
+  - name: data_month
+    description: First day of the last month the release covers in full.
+    data_tests:
+    - not_null
+  - name: published_at
+    description: When ACRA published the last file of the release.
+    data_tests:
+    - not_null
+  - name: entity_type
+    description: Legal form, as published.
+  - name: entity_status
+    description: ACRA's own status wording. Closed entities are included.
+  - name: primary_ssic_code
+    description: Main industry code (SSIC), as published.
+  - name: due_month
+    description: First day of the month the next annual filing is due. Empty for entities
+      that don't file.
+  - name: entity_count
+    description: Number of entities.
+    data_tests:
+    - not_null
+  - name: recorded_at
+    description: When this month's counts were saved.
+- name: int_late_filings
+  description: 'Late annual filings at each month end, by industry and legal form.
+    Late means still live with a due date on or before the month end. Entities already
+    gazetted for striking off are not counted. Look at companies and LLPs separately:
+    about half of live LLPs have a past due date, many from years ago.
+
+    '
+  data_tests:
+  - one_row_per:
+      arguments:
+        columns:
+        - data_month
+        - entity_type
+        - primary_ssic_code
+  columns:
+  - name: data_month
+    description: First day of the month. Counts are as at the end of it.
+    data_tests:
+    - not_null
+  - name: entity_type
+    description: Legal form, as published.
+  - name: primary_ssic_code
+    description: Main industry code (SSIC), as published.
+  - name: entities_that_file
+    description: Live entities with a filing due date. Divide late by this for the
+      late rate.
+  - name: late
+    description: Entities with a filing overdue at month end.
+  - name: late_due_this_month
+    description: Of those, filings that fell due this month.
+  - name: late_under_3_months
+    description: Of those, filings due this month or in the two months before.
+  - name: late_3_to_12_months
+    description: Of those, filings due three to eleven months before.
+  - name: late_over_12_months
+    description: Of those, filings due twelve or more months before.

@@ -1,0 +1,263 @@
+version: 2
+models:
+- name: int_industry_map
+  description: Each SSIC code in ACRA's register, with its industry and sector. The
+    longest matching prefix in industry_ssic_prefixes wins.
+  columns:
+  - name: ssic_code
+    description: SSIC 2025 code, five digits with any leading zero restored.
+    data_tests:
+    - unique
+    - not_null
+  - name: industry_id
+    description: Our industry ID, from the industries seed.
+    data_tests:
+    - mostly_filled
+  - name: industry
+    description: Plain name of the industry.
+  - name: sector_id
+    description: Our sector ID.
+  - name: sector
+    description: Plain name of the sector.
+- name: int_entities_current
+  description: ACRA's latest register, cleaned, one row per entity, with its industry.
+    Names are left out because no analysis needs them.
+  columns:
+  - name: uen
+    description: Unique Entity Number, ACRA's identifier for the business.
+    data_tests:
+    - unique
+    - not_null
+  - name: entity_type
+    description: Legal form, as published.
+  - name: entity_type_group
+    description: Legal form in plain words.
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - company
+          - sole proprietor or partnership
+          - LLP
+          - foreign branch
+          - limited partnership
+  - name: entity_status
+    description: ACRA's own status wording.
+  - name: status_group
+    description: live, closing, closed or converted. Not-null fails if ACRA adds a
+      status we haven't grouped.
+    data_tests:
+    - not_null
+  - name: registered_on
+    description: Date registered or incorporated.
+    data_tests:
+    - not_null
+  - name: ssic_code
+    description: Main industry code (SSIC 2025), five digits. This is the current
+      code, not the one at registration.
+  - name: industry_id
+    description: Industry of the main code.
+    data_tests:
+    - mostly_filled
+  - name: sector_id
+    description: Sector of the main code.
+  - name: postal_code
+    description: Postal code of the registered address, which may not be where the
+      business trades.
+  - name: filing_due_on
+    description: When the next annual filing is due. Empty for entities that don't
+      file.
+  - name: struck_off_on
+    description: Date struck off, from the gazette. Only for companies and LLPs struck
+      off since 2020 and still closed.
+  - name: strike_off_section
+    description: 'Legal section of the strike-off, from February 2026. 344: ACRA struck
+      the company off. 344A: it applied.'
+  - name: data_month
+    description: First day of the last month the register covers in full.
+- name: int_entity_events
+  description: What happened to each entity and when, one row per event. Other than
+    openings and gazetted strike-offs, events are only seen from the second monthly
+    release on.
+  columns:
+  - name: uen
+    description: Unique Entity Number, ACRA's identifier for the business.
+    data_tests:
+    - not_null
+  - name: event
+    description: What happened.
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - opened
+          - closed
+          - converted
+          - started closing
+          - returned to live
+          - changed industry
+  - name: event_date
+    description: When it happened. For snapshot events, the last day of the month
+      it was first seen.
+    data_tests:
+    - not_null
+  - name: event_month
+    description: First day of the month of the event.
+  - name: date_source
+    description: 'How the date is known: register, gazette (exact) or snapshot (month
+      only).'
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - register
+          - gazette
+          - snapshot
+  - name: from_value
+    description: The status group or SSIC code before a change.
+  - name: to_value
+    description: The status group or SSIC code after it.
+  - name: entity_type_group
+    description: Legal form in plain words.
+  - name: industry_id
+    description: The entity's current industry.
+  - name: sector_id
+    description: The entity's current sector.
+- name: int_industry_month
+  description: Every available measure for each industry and month since 1990, at
+    three levels (economy, sector and industry). Quarterly figures appear on all three
+    months of their quarter. Blank means no figure yet, or none for that industry.
+    Many industries share a broader series; see the match columns in the industries
+    seed.
+  data_tests:
+  - one_row_per:
+      arguments:
+        columns:
+        - month
+        - industry_id
+  - levels_add_up:
+      arguments:
+        columns:
+        - openings
+        - closures
+        - active_estimate
+  - mapped_series_have_data:
+      arguments:
+        industries: ref('industries')
+        measures:
+          sales_series: sales_index
+          receipts_series: receipts
+          gdp_series: gdp_real
+          mom_industry: vacancy_rate
+          rent_property_type: rent_index
+  - openings_match_singstat:
+      arguments:
+        entities: ref('int_entities_current')
+      config:
+        severity: warn
+  columns:
+  - name: month
+    description: First day of the month.
+    data_tests:
+    - not_null
+  - name: industry_id
+    description: Our industry or sector ID, or all for the whole economy.
+    data_tests:
+    - not_null
+  - name: level
+    description: economy, sector or industry.
+  - name: industry
+    description: Plain name.
+  - name: sector_id
+    description: The sector it belongs to.
+  - name: openings
+    description: Businesses registered that month (SingStat).
+  - name: closures
+    description: Businesses closed that month (SingStat).
+  - name: openings_12m
+    description: Openings over the 12 months to this one.
+  - name: closures_12m
+    description: Closures over the 12 months to this one.
+  - name: active_estimate
+    description: Estimated businesses on the register at month end, worked back from
+      ACRA's latest register using SingStat's openings and closures. From 2010 only.
+  - name: sales_index
+    description: Retail or F&B sales index at current prices, 2025 = 100. Retail and
+      F&B only.
+  - name: sales_volume
+    description: The same index with price changes taken out (chained volume terms),
+      2025 = 100.
+  - name: receipts
+    description: Business receipts for the quarter, in S$ million, at current prices.
+      Services only, from 2024.
+  - name: operating_surplus
+    description: Gross operating surplus for the quarter, in S$ million, at current
+      prices. A stand-in for profit.
+  - name: gdp_real
+    description: GDP for the quarter in chained 2015 dollars, S$ million.
+  - name: unit_labour_cost
+    description: Unit labour cost index, 2015 = 100.
+  - name: vacancy_rate
+    description: Job vacancies as a percentage of all jobs, for the quarter (Ministry
+      of Manpower).
+  - name: retrenched
+    description: Employees retrenched in the quarter (Ministry of Manpower). Blank
+      where the ministry withholds it.
+  - name: rent_index
+    description: URA rental index for the most relevant property type, retail or office.
+  - name: closures_distorted
+    description: True from December 2024 to June 2025, when ACRA paused and then caught
+      up on removing dormant businesses.
+  - name: closures_burst
+    description: True for a month when ACRA struck off thousands of companies in one
+      go, such as March 2026.
+- name: int_code_month
+  description: New businesses by five-digit industry code and month since 2020, with
+    the same month a year earlier. Counted from ACRA's register under each business's
+    current code.
+  data_tests:
+  - one_row_per:
+      arguments:
+        columns:
+        - month
+        - ssic_code
+  columns:
+  - name: month
+    description: First day of the month.
+    data_tests:
+    - not_null
+  - name: ssic_code
+    description: Five-digit industry code (SSIC 2025).
+    data_tests:
+    - not_null
+  - name: industry_id
+    description: Industry the code belongs to.
+  - name: title
+    description: SingStat's title for the code. Not-null fails if ACRA uses a code
+      missing from the ssic_codes seed.
+    data_tests:
+    - not_null
+  - name: change_2025
+    description: How the code changed from SSIC 2020.
+  - name: meaning_changed
+    description: True for new and redefined codes.
+  - name: openings
+    description: Businesses registered in the month.
+  - name: openings_year_before
+    description: Businesses registered in the same month a year earlier.
+- name: int_shared_addresses
+  description: Postal codes where 1,000 or more live businesses are registered, mostly
+    office services that give many firms one registered address. The limit is shared_address_min
+    in dbt_project.yml.
+  columns:
+  - name: postal_code
+    description: Postal code.
+    data_tests:
+    - unique
+    - not_null
+  - name: live_businesses
+    description: Live businesses registered there.
+    data_tests:
+    - not_null

@@ -1,0 +1,895 @@
+version: 2
+models:
+- name: fct_industry_monthly
+  description: Openings, closures, estimated businesses and sales for each industry
+    and month, against a year earlier. The base for most charts.
+  data_tests:
+  - one_row_per:
+      arguments:
+        columns:
+        - month
+        - industry_id
+  columns:
+  - name: month
+    description: First day of the month.
+    data_tests:
+    - not_null
+  - name: industry_id
+    description: Our industry ID, from the industries seed.
+    data_tests:
+    - not_null
+    - &id001
+      relationships:
+        arguments:
+          to: ref('industries')
+          field: industry_id
+  - name: level
+    description: economy, sector or industry.
+  - name: industry
+    description: Plain name of the industry.
+  - name: sector_id
+    description: Our sector ID.
+  - name: sector
+    description: Plain name of the sector.
+  - name: openings
+    description: Businesses registered in the month, from SingStat.
+  - name: closures
+    description: Businesses that closed in the month, from SingStat.
+  - name: closures_distorted
+    description: True for the months when ACRA paused its clean-up of dormant businesses
+      and then caught up. Don't read trends from these closures.
+  - name: closures_burst
+    description: True for a month when ACRA struck off thousands of companies in one
+      go. Left out of comparisons.
+  - name: openings_12m
+    description: Openings in the 12 months to this one.
+  - name: openings_12m_before
+    description: Openings in the 12 months before that.
+  - name: openings_change
+    description: 'Change between the two, as a share: 0.1 is 10%.'
+  - name: closures_12m
+    description: Closures in the 12 months to this one, distorted months included.
+  - name: net_12m
+    description: Openings less closures over 12 months.
+  - name: closures_months
+    description: How many months the closures comparison covers. Fewer than 12 while
+      the distorted months would affect it, blank when no fair comparison is possible.
+  - name: closures_compared
+    description: Closures in those months.
+  - name: closures_before
+    description: Closures in the same months a year earlier.
+  - name: closures_change
+    description: Change between the two, as a share.
+  - name: active_estimate
+    description: 'Estimated businesses in operation: today''s register, worked back
+      using openings and closures. From 2010.'
+  - name: active_change
+    description: Change in that estimate over a year, as a share.
+  - name: sales_volume
+    description: Monthly sales index after inflation, 2025 = 100. Retail and F&B only.
+  - name: sales_12m
+    description: Average of that over 12 months.
+  - name: sales_change
+    description: 'Change in that average over a year, as a share: sales after inflation.'
+  - name: sales_index
+    description: Monthly sales index in current prices, 2025 = 100.
+  - name: sales_value_12m
+    description: Average of that over 12 months.
+  - name: sales_value_change
+    description: Change in that average over a year, as a share.
+  - name: price_change
+    description: 'How much prices rose over the year: the gap between the two sales
+      changes.'
+  - name: scope_changed
+    description: True while a comparison would span a change in what SingStat counts
+      for the industry. Changes are blank then.
+  - name: is_latest
+    description: True for the latest month.
+- name: fct_changes
+  description: Unusual changes by industry and month since 2015, from the trend rules
+    tested in notebooks/method_tests.py.
+  data_tests:
+  - one_row_per:
+      arguments:
+        columns:
+        - month
+        - industry_id
+        - kind
+  columns:
+  - name: month
+    description: Month the rule was checked.
+    data_tests:
+    - not_null
+  - name: industry_id
+    description: Our industry ID, from the industries seed.
+    data_tests:
+    - not_null
+    - *id001
+  - name: industry
+    description: Plain name of the industry.
+  - name: sector_id
+    description: Our sector ID.
+  - name: sector
+    description: Plain name of the sector.
+  - name: kind
+    description: What changed.
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - openings up
+          - openings down
+          - closures up
+          - sales up
+          - sales down
+  - name: state
+    description: 'new: none like it in the previous six months. continuing: flagged
+      before within six months. ended: flagged last month but not this one.'
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - new
+          - continuing
+          - ended
+  - name: since
+    description: Month this run of flags began.
+  - name: months_running
+    description: Months since then, counting this one.
+  - name: value_now
+    description: Openings or closures in the period, or the average sales index.
+  - name: value_before
+    description: The same a year earlier.
+  - name: change
+    description: Change between the two, as a share.
+  - name: economy_change
+    description: The same change for all industries. Blank for sales.
+  - name: months_compared
+    description: Months in each period.
+  - name: codes_check
+    description: 'holds up: the change is still there without codes that are new or
+      redefined since May 2026. may be new codes: it isn''t, or too little is left
+      to tell. not affected: no openings figures, or no overlap with the new codes.'
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - holds up
+          - may be new codes
+          - not affected
+  - name: codes_finding
+    description: 'Why a flag may be new codes: too few to test, other direction, or
+      smaller change. Blank otherwise.'
+  - name: last_this_big
+    description: Last month with a change at least this big. Blank if under two years
+      ago, never, or not comparable.
+  - name: strength
+    description: How far the figure is from what the economy's change would suggest,
+      allowing for industry size. Only used for ordering.
+  - name: is_latest
+    description: True for the latest month this kind of change can be checked. Sales
+      come out a month later than openings.
+  - name: reason
+    description: One line of evidence.
+    data_tests:
+    - not_null
+- name: fct_industry_conditions
+  description: 'Scorecard: is each condition getting easier or harder for a business
+    in this industry? Latest 12 months against the 12 before.'
+  data_tests:
+  - one_row_per:
+      arguments:
+        columns:
+        - industry_id
+        - measure
+  columns:
+  - name: industry_id
+    description: Our industry ID, from the industries seed.
+    data_tests:
+    - not_null
+    - *id001
+  - name: level
+    description: economy, sector or industry.
+  - name: industry
+    description: Plain name of the industry.
+  - name: sector_id
+    description: Our sector ID.
+  - name: position
+    description: Order to show the measures in.
+    quote: true
+  - name: measure
+    description: Measure ID.
+    data_tests:
+    - not_null
+  - name: condition
+    description: Plain name of the measure.
+    data_tests:
+    - not_null
+  - name: latest_month
+    description: Last month the figure covers.
+  - name: value_now
+    description: Average over the latest 12 months, or the count for closures. Businesses
+      is the latest count.
+  - name: value_before
+    description: The same a year earlier.
+  - name: change
+    description: Change between the two, as a share. Percentage points for job vacancies.
+  - name: change_text
+    description: The change, ready to show.
+  - name: direction
+    description: easier, harder, little change, too few to say, or not rated. More
+      businesses counts as harder only when their number grows faster than sales or
+      output.
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - easier
+          - harder
+          - little change
+          - too few to say
+          - not rated
+  - name: applies_to
+    description: Whether the figure is for this industry or a wider group it belongs
+      to.
+    data_tests:
+    - not_null
+  - name: covers
+    description: Name of the group the figure covers.
+    data_tests:
+    - not_null
+- name: fct_industry_position
+  description: 'Where each industry stands now: is demand keeping up with the number
+    of businesses? Describes the last 12 months and is not a forecast.'
+  data_tests:
+  - one_row_per:
+      arguments:
+        columns:
+        - industry_id
+  columns:
+  - name: month
+    description: Latest month.
+  - name: industry_id
+    description: Our industry ID, from the industries seed.
+    data_tests:
+    - not_null
+    - *id001
+  - name: level
+    description: economy, sector or industry.
+  - name: industry
+    description: Plain name of the industry.
+  - name: sector_id
+    description: Our sector ID.
+  - name: sector
+    description: Plain name of the sector.
+  - name: businesses
+    description: Estimated businesses in operation.
+  - name: openings_12m
+    description: Openings in the latest 12 months.
+  - name: openings_change
+    description: Change on the 12 months before, as a share.
+  - name: closures_compared
+    description: Closures in the months that can be compared.
+  - name: closures_change
+    description: Change on the same months a year earlier, as a share.
+  - name: closures_months
+    description: How many months that covers.
+  - name: demand_measure
+    description: sales, output, or blank.
+  - name: demand_month
+    description: Last month the demand figure covers.
+  - name: demand_change
+    description: Change in demand over a year, after inflation, as a share.
+  - name: businesses_change
+    description: Change in businesses over the year to the latest month, as a share.
+      Demand can be a month or two behind.
+  - name: gap
+    description: Demand change less businesses change.
+  - name: position
+    description: Which group the industry is in.
+    quote: true
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - demand growing faster
+          - keeping pace
+          - businesses growing faster
+          - both shrinking
+          - no demand figures
+          - no fair comparison
+          - too few businesses
+  - name: easier
+    description: Number of scorecard measures getting easier.
+  - name: harder
+    description: Number getting harder.
+  - name: little_change
+    description: Number with little change.
+  - name: own_figures
+    description: Number of measures that are for this industry rather than a wider
+      group.
+  - name: easier_on
+    description: Which are easier.
+  - name: harder_on
+    description: Which are harder.
+- name: fct_industry_guide
+  description: 'One industry at a glance: how it compares with the whole economy,
+    and what to check before opening, lending or planning in it. Describes the latest
+    figures and is not advice.'
+  data_tests:
+  - one_row_per:
+      arguments:
+        columns:
+        - industry_id
+        - position
+  - guide_matches_figures:
+      arguments:
+        conditions: ref('fct_industry_conditions')
+        monthly: ref('fct_industry_monthly')
+        stress: ref('fct_stress')
+        survival: ref('fct_survival_by_age')
+  columns:
+  - name: month
+    description: Latest month.
+  - name: industry_id
+    description: Our industry ID, from the industries seed.
+    data_tests:
+    - not_null
+    - *id001
+  - name: level
+    description: economy, sector or industry.
+  - name: industry
+    description: Plain name of the industry.
+  - name: sector_id
+    description: Our sector ID.
+  - name: sector
+    description: Plain name of the sector.
+  - name: part
+    description: 'figures: how the industry compares. checks: what to check.'
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - figures
+          - checks
+  - name: position
+    description: Order to show them in.
+    quote: true
+    data_tests:
+    - not_null
+  - name: topic
+    description: The question, or who the check is for.
+    data_tests:
+    - not_null
+  - name: answer
+    description: This industry's figure, or what to check.
+    data_tests:
+    - not_null
+  - name: comparison
+    description: The same figure for all industries, or the figures behind the check.
+    data_tests:
+    - not_null
+  - name: verdict
+    description: better, worse or similar for a business here than in the economy
+      overall. Crowding is judged against the industry's own demand. no figure where
+      there is none. Blank for checks and for the economy itself.
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - better
+          - worse
+          - similar
+          - no figure
+- name: fct_condition_trends
+  description: 'The history behind every easier or harder rating: each measure for
+    each industry, month by month since 2010.'
+  data_tests:
+  - one_row_per:
+      arguments:
+        columns:
+        - month
+        - industry_id
+        - measure
+  columns:
+  - name: month
+    description: Month the figure runs to.
+    data_tests:
+    - not_null
+  - name: industry_id
+    description: Our industry ID, from the industries seed.
+    data_tests:
+    - not_null
+    - *id001
+  - name: level
+    description: economy, sector or industry.
+  - name: industry
+    description: Plain name of the industry.
+  - name: measure
+    description: Measure ID, as in fct_industry_conditions.
+    data_tests:
+    - not_null
+  - name: value
+    description: Average of the latest 12 months. Closures is a count over comparable
+      months, and businesses is the number at month end.
+    data_tests:
+    - not_null
+  - name: value_before
+    description: The same a year earlier.
+  - name: change
+    description: Change between the two, as a share. Percentage points for job vacancies.
+- name: fct_strike_offs
+  description: Companies struck off each month since February 2026, split by whether
+    ACRA or the company started it.
+  data_tests:
+  - one_row_per:
+      arguments:
+        columns:
+        - month
+        - industry_id
+  columns:
+  - name: month
+    description: Month of the strike-off.
+    data_tests:
+    - not_null
+  - name: industry_id
+    description: Our industry ID, from the industries seed.
+    data_tests:
+    - not_null
+    - *id001
+  - name: level
+    description: economy, sector or industry.
+  - name: industry
+    description: Plain name of the industry.
+  - name: by_acra
+    description: Struck off by ACRA (section 344). These come in bursts.
+    data_tests:
+    - not_null
+  - name: by_company
+    description: Struck off because the company applied (section 344A).
+    data_tests:
+    - not_null
+- name: fct_shared_addresses
+  description: New businesses registered at shared office addresses, over 12 months.
+    A shared address is a postal code with 1,000 or more live businesses.
+  data_tests:
+  - one_row_per:
+      arguments:
+        columns:
+        - month
+        - industry_id
+  columns:
+  - name: month
+    description: Last month of the 12.
+    data_tests:
+    - not_null
+  - name: industry_id
+    description: Our industry ID, from the industries seed.
+    data_tests:
+    - not_null
+    - *id001
+  - name: level
+    description: economy, sector or industry.
+  - name: industry
+    description: Plain name of the industry.
+  - name: openings_12m
+    description: Businesses registered in 12 months, from ACRA's register.
+  - name: shared_12m
+    description: Of those, how many are at a shared address today.
+  - name: shared_share
+    description: Share at a shared address. Blank under 50 openings.
+    data_tests:
+    - within:
+        arguments:
+          lowest: 0
+          highest: 1
+  - name: openings_change
+    description: Change in all openings over a year, as a share.
+  - name: openings_change_elsewhere
+    description: The same without shared addresses.
+  - name: is_latest
+    description: True for the latest month.
+- name: fct_openings_by_code
+  description: Which kinds of business are opening? New businesses by five-digit industry
+    code, latest 12 months against the 12 before. From ACRA's register.
+  data_tests:
+  - one_row_per:
+      arguments:
+        columns:
+        - ssic_code
+  columns:
+  - name: month
+    description: Last month covered.
+  - name: ssic_code
+    description: Five-digit industry code (SSIC 2025).
+    data_tests:
+    - not_null
+  - name: title
+    description: SingStat's title for the code.
+    data_tests:
+    - not_null
+  - name: industry_id
+    description: Our industry ID, from the industries seed.
+    data_tests:
+    - *id001
+  - name: industry
+    description: Plain name of the industry.
+  - name: sector_id
+    description: Our sector ID.
+  - name: sector
+    description: Plain name of the sector.
+  - name: openings_12m
+    description: Businesses registered in the latest 12 months.
+  - name: openings_12m_before
+    description: The same for the 12 months before.
+  - name: added
+    description: Difference between the two.
+  - name: openings_change
+    description: Change as a share. Blank if fewer than 20 the year before.
+  - name: share_of_change
+    description: Share of the industry's rise or fall that comes from this code, counting
+      only codes moving the same way.
+  - name: change_2025
+    description: How the code changed from SSIC 2020.
+  - name: meaning_changed
+    description: True for new and redefined codes, where the two years may not be
+      comparable.
+- name: fct_survival
+  description: Of the businesses registered in each year since 2005, how many are
+    still open on ACRA's latest register?
+  data_tests:
+  - one_row_per:
+      arguments:
+        columns:
+        - start_year
+        - industry_id
+        - entity_type_group
+  - survival_adds_up
+  columns:
+  - name: start_year
+    description: Year of registration.
+    data_tests:
+    - not_null
+  - name: industry_id
+    description: Our industry ID, from the industries seed.
+    data_tests:
+    - not_null
+    - *id001
+  - name: level
+    description: economy, sector or industry.
+  - name: industry
+    description: Plain name of the industry.
+  - name: sector_id
+    description: Our sector ID.
+  - name: entity_type_group
+    description: Legal form, or 'all types'.
+    data_tests:
+    - not_null
+  - name: data_month
+    description: Month of the register used.
+  - name: started
+    description: Businesses registered that year, less those that converted to another
+      legal form.
+    data_tests:
+    - not_null
+  - name: still_open
+    description: How many are live now.
+  - name: share_open
+    description: Share still live. Blank if fewer than 50 started.
+    data_tests:
+    - within:
+        arguments:
+          lowest: 0
+          highest: 1
+- name: fct_survival_by_age
+  description: Of the businesses now one, three and five years old, how many are still
+    open? Rolling 12-month groups, so the ages stay the same every month.
+  data_tests:
+  - one_row_per:
+      arguments:
+        columns:
+        - years_old
+        - industry_id
+        - entity_type_group
+  columns:
+  - name: years_old
+    description: 'Full years since registration: 1 means registered 12 to 24 months
+      ago.'
+    data_tests:
+    - not_null
+  - name: industry_id
+    description: Our industry ID, from the industries seed.
+    data_tests:
+    - not_null
+    - *id001
+  - name: level
+    description: economy, sector or industry.
+  - name: industry
+    description: Plain name of the industry.
+  - name: sector_id
+    description: Our sector ID.
+  - name: entity_type_group
+    description: Legal form, or 'all types'.
+    data_tests:
+    - not_null
+  - name: data_month
+    description: Month of the register used.
+  - name: started
+    description: Businesses registered in that window, less those that converted to
+      another legal form.
+    data_tests:
+    - not_null
+  - name: still_open
+    description: How many are live now.
+  - name: share_open
+    description: Share still live. Blank if fewer than 50 started.
+    data_tests:
+    - within:
+        arguments:
+          lowest: 0
+          highest: 1
+- name: fct_register_changes
+  description: What happened to businesses on ACRA's register each month, from comparing
+    monthly releases. Starts in November 2026, the first release saved.
+  data_tests:
+  - one_row_per:
+      arguments:
+        columns:
+        - month
+        - industry_id
+  columns:
+  - name: month
+    description: Month of the release.
+    data_tests:
+    - not_null
+  - name: is_latest
+    description: True for the latest release.
+  - name: is_first_release
+    description: True for the first release saved, which has nothing to be compared
+      with.
+  - name: industry_id
+    description: Our industry ID, from the industries seed.
+    data_tests:
+    - not_null
+    - *id001
+  - name: level
+    description: economy, sector or industry.
+  - name: industry
+    description: Plain name of the industry.
+  - name: registered
+    description: New businesses registered in the month.
+    data_tests:
+    - not_null
+  - name: struck_off
+    description: Companies and LLPs struck off, from the Gazette.
+  - name: closed_other
+    description: Businesses that closed in other ways, seen by comparing releases.
+      Blank for the first one.
+  - name: started_closing
+    description: Businesses that started being closed. Blank for the first release.
+  - name: returned
+    description: Businesses that went back to live. Blank for the first release.
+  - name: joined
+    description: Businesses that switched into this industry. Blank for the first
+      release.
+- name: fct_month_summary
+  description: The latest month in a few plain sentences, written from the other marts.
+  data_tests:
+  - one_row_per:
+      arguments:
+        columns:
+        - topic
+  columns:
+  - name: position
+    description: Order to show them in.
+    quote: true
+  - name: topic
+    description: What the sentence is about.
+    data_tests:
+    - not_null
+  - name: summary
+    description: The sentence.
+    data_tests:
+    - not_null
+- name: fct_stress
+  description: 'Signs of strain by industry at each month end: late annual filings,
+    companies being wound up or struck off, and closures. Companies only, except closures.'
+  data_tests:
+  - one_row_per:
+      arguments:
+        columns:
+        - data_month
+        - industry_id
+  columns:
+  - name: data_month
+    description: Month of the ACRA release.
+    data_tests:
+    - not_null
+  - name: is_latest
+    description: True for the latest release.
+  - name: industry_id
+    description: Our industry ID, from the industries seed.
+    data_tests:
+    - not_null
+    - *id001
+  - name: level
+    description: economy, sector or industry.
+  - name: industry
+    description: Plain name of the industry.
+  - name: sector_id
+    description: Our sector ID.
+  - name: live_companies
+    description: Live companies.
+  - name: late
+    description: Live companies whose annual filing is overdue.
+  - name: late_over_12_months
+    description: Of those, overdue by 12 months or more.
+  - name: closing_companies
+    description: Companies being struck off, wound up or under judicial management.
+  - name: late_share
+    description: Late companies as a share of those that file. Blank under 100 companies.
+    data_tests:
+    - within:
+        arguments:
+          lowest: 0
+          highest: 1
+  - name: late_over_12_months_share
+    description: The same for over 12 months late.
+  - name: closing_share
+    description: Companies closing as a share of live and closing ones. Blank under
+      100.
+    data_tests:
+    - within:
+        arguments:
+          lowest: 0
+          highest: 1
+  - name: closure_rate
+    description: Closures of all business types in the latest 12 months, as a share
+      of the average number of businesses. Includes ACRA clean-ups.
+  - name: closures_compared
+    description: Closures of all business types in the months that can be compared.
+  - name: closures_before
+    description: The same months a year earlier.
+  - name: closures_months
+    description: How many months that covers.
+  - name: closures_change
+    description: Change between the two, as a share. Blank if both are under 100.
+- name: fct_definition_check
+  description: Where our own counts differ from official ones, plus checks that would
+    otherwise only be a hidden test warning.
+  data_tests:
+  - one_row_per:
+      arguments:
+        columns:
+        - check_name
+        - year
+        - industry_id
+  columns:
+  - name: check_name
+    description: What was checked.
+    data_tests:
+    - not_null
+  - name: year
+    description: Year covered.
+    data_tests:
+    - not_null
+  - name: industry_id
+    description: Our industry ID, from the industries seed.
+    data_tests:
+    - not_null
+    - *id001
+  - name: industry
+    description: Plain name of the industry.
+  - name: our_count
+    description: Our figure.
+  - name: official_count
+    description: The official figure, or the expected one.
+  - name: difference
+    description: Difference as a share of the official figure.
+  - name: result
+    description: fine, look closer, or too few to judge.
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - fine
+          - look closer
+          - too few to judge
+- name: fct_data_dates
+  description: What period each source covers and when it was published.
+  data_tests:
+  - one_row_per:
+      arguments:
+        columns:
+        - source
+  columns:
+  - name: position
+    description: Order to show them in.
+    quote: true
+  - name: source
+    description: The source.
+    data_tests:
+    - not_null
+  - name: used_for
+    description: What it is used for.
+  - name: covers_up_to
+    description: Latest period in the data.
+    data_tests:
+    - not_null
+  - name: published_on
+    description: Date the source published it, where known.
+  - name: next_expected_by
+    description: When the next period should be in. Our own estimate, not an official
+      release date.
+    data_tests:
+    - not_null
+- name: fct_insights
+  description: The latest unusual changes in plain words. Figures come from fct_changes,
+    and what to check comes from fct_industry_guide.
+  data_tests:
+  - one_row_per:
+      arguments:
+        columns:
+        - industry_id
+        - kind
+  - numbers_match_figures:
+      arguments:
+        changes: ref('fct_changes')
+        codes: ref('fct_openings_by_code')
+  columns:
+  - name: position
+    description: 'Order to show them in: new ones first, then the strongest.'
+    quote: true
+  - name: month
+    description: Month covered.
+  - name: industry_id
+    description: Our industry ID, from the industries seed.
+    data_tests:
+    - not_null
+    - *id001
+  - name: industry
+    description: Plain name of the industry.
+  - name: sector_id
+    description: Our sector ID.
+  - name: sector
+    description: Plain name of the sector.
+  - name: kind
+    description: What changed.
+    data_tests:
+    - not_null
+  - name: state
+    description: new or continuing.
+  - name: since
+    description: When it began.
+  - name: headline
+    description: Short title.
+    data_tests:
+    - not_null
+  - name: what_happened
+    description: The figures, in a sentence or two.
+    data_tests:
+    - not_null
+  - name: what_to_check
+    description: A next step.
+    data_tests:
+    - not_null
+  - name: value_now
+    description: Figure behind the text.
+  - name: value_before
+    description: The same a year earlier.
+  - name: change
+    description: Change, as a share.
+  - name: economy_change
+    description: Change for all industries.
+  - name: months_compared
+    description: Months in each period.
+  - name: codes_check
+    description: Whether the change could come from the new industry codes. See fct_changes.
+  - name: driver
+    description: Kind of business behind the largest part of a change in openings.
+      Blank if none stands out.
+  - name: driver_code
+    description: How that code changed in SSIC 2025.
+  - name: written_by
+    description: template, or the model that wrote it.

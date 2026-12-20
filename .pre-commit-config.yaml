@@ -1,0 +1,23 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.11.0
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+  - repo: local
+    hooks:
+      - id: dango-validate
+        name: dango config validate
+        entry: dango config validate
+        language: system
+        pass_filenames: false
+        files: '(\.dango/|dbt/)'
+      - id: no-secrets
+        name: check for secrets
+        entry: >-
+          bash -c 'git diff --cached --name-only |
+          grep -qE "\.dlt/secrets\.toml|\.env$|\.env\.local|cloud_key|\.key$"
+          && echo "ERROR: Sensitive files staged" && exit 1 || exit 0'
+        language: system
+        pass_filenames: false

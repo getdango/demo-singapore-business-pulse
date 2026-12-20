@@ -1,0 +1,38 @@
+entity_status,status_group
+Struck Off,closed
+Live Company,live
+Terminated,closed
+Cancelled,closed
+Live,live
+Cancelled (Non-Renewal),closed
+Ceased Registration,closed
+Dissolved - Members Voluntary Winding Up,closed
+Gazetted To Be Struck Off,closing
+Dissolved - Compulsory Winding Up (Insolvency),closed
+Converted To LLP,converted
+Dissolved - Creditors Voluntary Winding Up,closed
+Amalgamated,converted
+In Liquidation - Compulsory Winding Up (Insolvency),closing
+In Liquidation - Members voluntary winding up,closing
+Registration expired and has not been renewed,closing
+In Liquidation - Creditors voluntary winding up,closing
+Cancellation In Progress,closing
+Removed (Applied To Be Revoked),closed
+Dissolved,closed
+Dissolved - Compulsory Winding Up,closed
+In Liquidation - Compulsory Winding Up,closing
+Removed (Dissolved),closed
+Live (Receiver or Receiver and Manager appointed),live
+Struck Off (Early Dissolution),closed
+Suspended,closing
+In Liquidation - Simplified Winding Up,closing
+Struck Off (Early Dissolution - simplified winding up),closed
+To Be Ceased,closing
+Dissolved - Partner Voluntary Winding Up,closed
+Dissolved - Pursuant to Section 212(1)(D) Of The Companies Act,closed
+In Liquidation,closing
+Dissolved - Simplified Winding Up,closed
+Ceased Registration (Transferred to Singapore),converted
+Under Judicial Management,closing
+In Liquidation - Partners voluntary winding up,closing
+Revoked (Failed To Transfer Registration),closed

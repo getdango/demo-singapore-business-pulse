@@ -1,0 +1,90 @@
+version: '1.0'
+sources:
+  - name: singstat
+    type: dlt_native
+    enabled: true
+    description: SingStat business openings, closures, sales, receipts and output by industry
+    dlt_native:
+      source_module: singstat
+      source_function: singstat
+      function_kwargs:
+        datasets:
+          openings_by_industry: d_7e681abff78c8956df1d7850378096d9
+          closures_by_industry: d_4f54710f7ae3dd75464c32a096692368
+          openings_by_type: d_313bb58d4f9eac8d301e5b1f7230e420
+          closures_by_type: d_ba347562a01a85401078d3d70ca720ad
+          retail_sales_index: d_2aa8f9b2f1a607e67ee9da9e977ab20c
+          fnb_services_index: d_1c51decf5e92f784d861f03295c538e9
+          # The same two indexes with price changes taken out.
+          retail_sales_volume: d_e55b572017f6a99c4bf08da443f658aa
+          fnb_services_volume: d_734234ee2d3264ed5761d96f96349440
+          services_receipts: d_c2aec5f651e569696e3c60e0f7c7520c
+          operating_surplus: d_a33b7cc6c3c5e7269dd5174010c8cf0f
+          gdp_real: d_87a41037716428a042305df9b948ece2
+          unit_labour_cost: d_f9fc9b5420d96bcab45bc31eeb8ae3c3
+  - name: acra
+    type: dlt_native
+    enabled: true
+    description: ACRA register of business entities, replaced when ACRA publishes a new month
+    dlt_native:
+      source_module: acra
+      source_function: acra
+  - name: mom
+    type: rest_api
+    enabled: true
+    description: Ministry of Manpower labour market tables, quarterly
+    rest_api:
+      base_url: https://data.gov.sg/api/action
+      auth_type: none
+      endpoints:
+        # dlt's own endpoint format. The wizard's paging options don't work here:
+        # data.gov.sg nests its total and offers a "next" link even after the last page.
+        - name: job_vacancies
+          write_disposition: replace
+          primary_key: _id
+          endpoint:
+            path: datastore_search
+            params: {resource_id: d_d3f02543c4d0dd197c56637eefc32624}
+            data_selector: result.records
+            paginator: {type: offset, limit: 5000, total_path: result.total}
+        - name: job_vacancy_rates
+          write_disposition: replace
+          primary_key: _id
+          endpoint:
+            path: datastore_search
+            params: {resource_id: d_fe705c7af162331d36cc31193f8f50c9}
+            data_selector: result.records
+            paginator: {type: offset, limit: 5000, total_path: result.total}
+        - name: retrenchments
+          write_disposition: replace
+          primary_key: _id
+          endpoint:
+            path: datastore_search
+            params: {resource_id: d_61d92d31ca400be135190614277da825}
+            data_selector: result.records
+            paginator: {type: offset, limit: 5000, total_path: result.total}
+  - name: ura
+    type: rest_api
+    enabled: true
+    description: Urban Redevelopment Authority commercial rents, quarterly
+    rest_api:
+      base_url: https://data.gov.sg/api/action
+      auth_type: none
+      endpoints:
+        # dlt's own endpoint format. The wizard's paging options don't work here:
+        # data.gov.sg nests its total and offers a "next" link even after the last page.
+        - name: commercial_rental_index
+          write_disposition: replace
+          primary_key: _id
+          endpoint:
+            path: datastore_search
+            params: {resource_id: d_862c74b13138382b9f0c50c68d436b95}
+            data_selector: result.records
+            paginator: {type: offset, limit: 5000, total_path: result.total}
+  - name: gazette
+    type: dlt_native
+    enabled: true
+    description: Strike-off dates for companies and LLPs from ACRA's Final Gazette PDFs, 2020 onward
+    dlt_native:
+      source_module: gazette
+      source_function: gazette

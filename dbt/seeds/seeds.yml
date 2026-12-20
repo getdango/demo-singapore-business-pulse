@@ -1,0 +1,105 @@
+version: 2
+seeds:
+- name: industries
+  description: 'The industry map: one row per industry, sector and the whole economy, with the
+    series each other source uses for it. Match columns say how well a series fits. exact: same
+    industry. close: slightly different coverage. broader: the series covers a wider group, so
+    several industries share it.
+
+    '
+  config:
+    column_types:
+      industry_id: varchar
+  columns:
+  - name: industry_id
+    description: Our ID. For an industry, the SSIC codes SingStat uses for it; for a sector, a short name.
+    data_tests: [unique, not_null]
+  - name: level
+    description: economy, sector or industry. The industries add up to the sectors, and the sectors to the economy.
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments: {values: [economy, sector, industry]}
+  - name: industry
+    description: Plain name shown to readers.
+    data_tests: [unique, not_null]
+  - name: sector_id
+    description: The sector it belongs to. A sector belongs to itself. Empty for the whole economy.
+  - name: openings_series
+    description: SingStat's series for both openings and closures.
+    data_tests: [not_null]
+  - name: sales_dataset
+    description: The sales table, retail_sales_index or fnb_services_index. Empty outside retail and F&B.
+  - name: sales_series
+    description: SingStat's sales index series.
+  - name: sales_match
+    description: How well the sales series fits.
+  - name: receipts_series
+    description: SingStat's business receipts series, for services only.
+  - name: receipts_match
+    description: How well the receipts series fits.
+  - name: gdp_series
+    description: SingStat's GDP series. Operating surplus and unit labour cost use the same names.
+  - name: gdp_match
+    description: How well the GDP series fits.
+  - name: mom_industry
+    description: The Ministry of Manpower's industry name.
+  - name: mom_match
+    description: How well the manpower industry fits.
+  - name: rent_property_type
+    description: 'Which URA rental index is most relevant: retail, office or none. Our judgement, not an official link.'
+- name: industry_ssic_prefixes
+  description: 'Which SSIC 2025 codes belong to which industry. The longest matching prefix wins, so
+    5-digit exceptions override their division. Taken from the codes in SingStat''s series names, with
+    two corrections: SingStat''s motor vehicle figures match 47311 alone, not all of 4731, and its
+    electronics repair figures match 95210 alone, not 951 and 9521.
+
+    '
+  config:
+    column_types:
+      ssic_prefix: varchar
+      industry_id: varchar
+  columns:
+  - name: ssic_prefix
+    description: First digits of the SSIC code.
+    data_tests: [unique, not_null]
+  - name: industry_id
+    description: The industry those codes belong to.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments: {to: ref('industries'), field: industry_id}
+- name: entity_statuses
+  description: ACRA's statuses, grouped.
+  columns:
+  - name: entity_status
+    description: ACRA's own wording.
+    data_tests: [unique, not_null]
+  - name: status_group
+    description: 'live, closing (being struck off, wound up, cancelled, suspended or under judicial
+      management), closed, or converted (merged or changed legal form, so not a failure).
+
+      '
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments: {values: [live, closing, closed, converted]}
+- name: ssic_codes
+  description: "Every five-digit industry code in SSIC 2025, with its title and how it changed from SSIC 2020.
+    Source: SingStat, 'Type of Change at Sub-class Level (5-digit)', last updated 15 April 2025."
+  config:
+    column_types:
+      ssic_code: varchar
+  columns:
+  - name: ssic_code
+    description: Five-digit code.
+    data_tests: [unique, not_null]
+  - name: title
+    description: SingStat's title.
+    data_tests: [not_null]
+  - name: change_2025
+    description: no change, or one or more of new, redefined, renamed and renumbered.
+    data_tests: [not_null]
+  - name: meaning_changed
+    description: True for new and redefined codes. Counts before and after the move to SSIC 2025 may not be comparable.
+    data_tests: [not_null]

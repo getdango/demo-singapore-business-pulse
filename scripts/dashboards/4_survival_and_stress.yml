@@ -1,0 +1,225 @@
+name: 4. Survival and stress
+description: How long businesses last by industry, and where strain is showing.
+
+filters:
+  - {id: industry, name: Industry, choices: industries, default: Restaurants}
+  - id: type
+    name: Business type
+    values: [all types, company, sole proprietor or partnership, LLP]
+    default: all types
+  - {id: sector, name: Sector in tables, choices: sectors, default: All industries}
+
+cards:
+  - place: [0, 0, 24, 3]
+    text: |
+      # How long do businesses last, and where is strain showing?
+
+      **Still open** means live on ACRA's latest register. Closing isn't always failure: owners also retire, merge or restart under a new name.
+
+  - title: How many businesses from each year are still open?
+    place: [0, 3, 12, 9]
+    display: line
+    note: Share of businesses started each year that are live today. Years with fewer than 50 starts are left out.
+    sql: |
+      select
+          start_year::varchar as "Started in",
+          max(share_open) filter (where industry = {{industry}}) as "This industry",
+          max(share_open) filter (where level = 'economy' and {{industry}} <> 'All industries') as "All industries"
+      from marts.fct_survival
+      where entity_type_group = {{type}} and start_year >= 2010
+      group by start_year
+      order by start_year
+    settings:
+      graph.dimensions: [Started in]
+      graph.metrics: [This industry, All industries]
+      graph.x_axis.labels_enabled: false
+      graph.y_axis.labels_enabled: false
+      graph.x_axis.scale: ordinal
+      column_settings:
+        '["name","This industry"]': {number_style: percent, decimals: 0}
+        '["name","All industries"]': {number_style: percent, decimals: 0}
+      series_settings:
+        This industry: {color: '#257de0', line.missing: none}
+        All industries: {color: '#8c8c8c', line.missing: none}
+
+  - title: Which industries keep the most businesses open?
+    place: [12, 3, 12, 9]
+    display: table
+    note: Share still live today of businesses that registered 1 to 2, 3 to 4 and 5 to 6 years ago. Blank means fewer than 50 started.
+    sql: |
+      select
+          industry as "Industry",
+          max(share_open) filter (where years_old = 1) as "After 1 year",
+          max(share_open) filter (where years_old = 3) as "After 3 years",
+          max(share_open) filter (where years_old = 5) as "After 5 years"
+      from marts.fct_survival_by_age
+      left join (select distinct sector_id, sector from marts.fct_industry_monthly) as sectors using (sector_id)
+      where entity_type_group = {{type}} and level = 'industry'
+          and {{sector}} in ('All industries', sector)
+      group by industry
+      having max(share_open) filter (where years_old = 5) is not null
+      order by 4 desc
+    settings:
+      table.column_widths: [155, 113, 118, 118]
+      column_settings:
+        '["name","Industry"]': {text_wrapping: true}
+        '["name","After 1 year"]': {number_style: percent, decimals: 0}
+        '["name","After 3 years"]': {number_style: percent, decimals: 0}
+        '["name","After 5 years"]': {number_style: percent, decimals: 0}
+
+  - title: Does the type of business explain it?
+    place: [0, 12, 12, 9]
+    display: line
+    note: Share of businesses in the chosen industry still open, by business type. Sole proprietors and partnerships usually close sooner than companies, so an industry's overall figure partly reflects its mix. Years with fewer than 50 starts are left out.
+    sql: |
+      select
+          start_year::varchar as "Started in",
+          max(share_open) filter (where entity_type_group = 'company') as "Companies",
+          max(share_open) filter (where entity_type_group = 'sole proprietor or partnership') as "Sole proprietors and partnerships"
+      from marts.fct_survival
+      where industry = {{industry}} and start_year >= 2010
+      group by start_year
+      order by start_year
+    settings:
+      graph.dimensions: [Started in]
+      graph.metrics: [Companies, Sole proprietors and partnerships]
+      graph.x_axis.labels_enabled: false
+      graph.y_axis.labels_enabled: false
+      graph.x_axis.scale: ordinal
+      column_settings:
+        '["name","Companies"]': {number_style: percent, decimals: 0}
+        '["name","Sole proprietors and partnerships"]': {number_style: percent, decimals: 0}
+      series_settings:
+        Companies: {color: '#257de0', line.missing: none}
+        Sole proprietors and partnerships: {color: '#f47230', line.missing: none}
+
+  - title: Who closes companies, ACRA or the owners?
+    place: [12, 12, 12, 9]
+    display: bar
+    note: Companies in the chosen industry struck off each month. ACRA strikes off companies in bursts, so a jump can be a clean-up rather than businesses failing. The Gazette has only given the reason since February 2026.
+    sql: |
+      select month as "Month", by_company as "The company applied", by_acra as "ACRA struck it off"
+      from marts.fct_strike_offs
+      where industry = {{industry}}
+      order by month
+    settings:
+      graph.dimensions: [Month]
+      graph.metrics: [The company applied, ACRA struck it off]
+      graph.x_axis.labels_enabled: false
+      graph.y_axis.labels_enabled: false
+      stackable.stack_type: stacked
+      series_settings:
+        The company applied: {color: '#257de0'}
+        ACRA struck it off: {color: '#f47230'}
+
+  - title: Which sectors have the most companies filing late?
+    place: [0, 21, 10, 12]
+    display: table
+    note: Share of live companies whose annual filing was due and hasn't been made, and the part of it at least a year overdue. Late filing often comes before a company is struck off, but it hasn't been shown to predict which industries will struggle.
+    sql: |
+      select
+          industry as "Sector",
+          late_share as "Filing late",
+          late_over_12_months_share as "1 year late"
+      from marts.fct_stress
+      where is_latest and level = 'sector' and late_share is not null
+      order by late_share desc
+    settings:
+      table.column_widths: [140, 130, 130]
+      column_settings:
+        '["name","Sector"]': {text_wrapping: true}
+        '["name","Filing late"]': {number_style: percent, decimals: 0, show_mini_bar: true}
+        '["name","1 year late"]': {number_style: percent, decimals: 0, show_mini_bar: true}
+
+  - title: Where is strain showing?
+    place: [10, 21, 14, 12]
+    display: table
+    note: Filing late, 1 year late and Being closed are shares of companies. Being closed means being struck off, wound up or under judicial management now. Closed in a year is closures of all business types in the latest 12 months against the number of businesses, and includes ACRA's clean-up of March 2026. Blank means too few to say.
+    sql: |
+      select
+          stress.industry as "Industry", late_share as "Filing late",
+          late_over_12_months_share as "1 year late", closing_share as "Being closed", closure_rate as "Closed in a year"
+      from marts.fct_stress as stress
+      left join (select distinct sector_id, sector from marts.fct_industry_monthly) as sectors using (sector_id)
+      where is_latest and level = 'industry' and late_share is not null
+          and {{sector}} in ('All industries', sector)
+      order by late_share desc
+    settings:
+      table.column_widths: [135, 105, 105, 120, 130]
+      column_settings:
+        '["name","Industry"]': {text_wrapping: true}
+        '["name","Filing late"]': {number_style: percent, decimals: 0}
+        '["name","1 year late"]': {number_style: percent, decimals: 0}
+        '["name","Being closed"]': {number_style: percent, decimals: 1}
+        '["name","Closed in a year"]': {number_style: percent, decimals: 0}
+
+  - title: Are jobs being cut?
+    place: [0, 33, 12, 10]
+    display: line
+    note: Employees retrenched over four quarters, for the chosen industry's wider group as the Ministry of Manpower defines it. All industries adds manufacturing, construction and services. Shown, not rated, because it isn't clear whether job cuts help or hurt the businesses that remain. 2020 is COVID. Gaps are quarters the ministry withheld.
+    sql: |
+      select month as "Month", value as "Jobs cut in 12 months"
+      from marts.fct_condition_trends
+      where industry = {{industry}} and measure = 'retrenched' and month >= date '2015-01-01'
+      order by month
+    settings:
+      graph.dimensions: [Month]
+      graph.metrics: [Jobs cut in 12 months]
+      graph.x_axis.labels_enabled: false
+      graph.y_axis.labels_enabled: false
+      series_settings: {Jobs cut in 12 months: {color: '#f47230', line.missing: none, line.marker_enabled: false}}
+
+  - title: Which sectors cut the most jobs?
+    place: [12, 33, 12, 10]
+    display: row
+    note: Employees retrenched over the latest four quarters. Bigger sectors cut more jobs because they employ more people.
+    sql: |
+      select industry as "Sector", value_now as "Jobs cut"
+      from marts.fct_industry_conditions
+      where level = 'sector' and measure = 'retrenched' and applies_to = 'this industry'
+      order by value_now desc
+    settings:
+      graph.dimensions: [Sector]
+      graph.metrics: [Jobs cut]
+      graph.x_axis.labels_enabled: false
+      graph.y_axis.labels_enabled: false
+      graph.show_values: true
+      series_settings: {Jobs cut: {color: '#f47230'}}
+
+  - title: What changed on ACRA's register?
+    place: [0, 43, 24, 12]
+    display: table
+    note: Counts for the latest month. The last four columns come from comparing two monthly releases. ACRA publishes no history, so they start with the second release saved, for December 2026. Joined means a business switched into the sector from another.
+    sql: |
+      select
+          industry as "Sector", registered as "Registered", struck_off as "Struck off",
+          coalesce(closed_other::varchar, 'from Dec 2026') as "Other closures",
+          coalesce(started_closing::varchar, 'from Dec 2026') as "Started closing",
+          coalesce(returned::varchar, 'from Dec 2026') as "Back to live",
+          case when level = 'economy' then '' else coalesce(joined::varchar, 'from Dec 2026') end as "Joined"
+      from marts.fct_register_changes
+      where is_latest and level in ('economy', 'sector')
+      order by level = 'economy' desc, registered desc
+    settings:
+      table.column_widths: [160, 85, 85, 100, 95, 90, 85]
+
+  - title: Do our counts match the official ones?
+    place: [0, 55, 24, 7]
+    display: table
+    note: Checks on the data behind these dashboards.
+    sql: |
+      select
+          check_name || case when check_name like 'Openings%' then ', ' || year else '' end as "Check",
+          case when check_name like 'Openings%'
+              then count(*) filter (where result = 'fine') || ' of ' || count(*) filter (where result <> 'too few to judge')
+                  || ' industries within 10%'
+              when check_name like 'Businesses missing%' then sum(our_count) || ' missing'
+              else sum(our_count) || ' not read' end as "Result",
+          coalesce(string_agg(industry || ' (' || printf('%+.0f%%', 100 * difference) || ')', ', ' order by abs(difference) desc)
+              filter (where result = 'look closer' and check_name like 'Openings%'), '') as "Furthest apart"
+      from marts.fct_definition_check
+      where year >= (select max(year) - 3 from marts.fct_definition_check)
+      group by check_name, year
+      order by check_name desc, year desc
+    settings:
+      column_settings: {'["name","Furthest apart"]': {text_wrapping: true}}

@@ -1,0 +1,125 @@
+name: 3. Compare industries
+description: How demand, competition and growth compare across industries.
+
+filters:
+  - {id: sector, name: Sector, choices: sectors, default: All industries}
+
+cards:
+  - place: [0, 0, 24, 3]
+    text: |
+      # Where is demand keeping up with competition?
+
+      When businesses grow faster than demand, each one has less to go round on average. Past data did **not** show that this leads to closures, so read it as how things stand now.
+
+  # Tables, because a bar chart in a narrow window folds the last bars into "Other" and adds up their percentages.
+  - title: Is demand keeping up? Retail and F&B
+    place: [0, 3, 12, 14]
+    display: table
+    link: {column: Industry, to: 2. One industry, filter: industry, using: Industry}
+    note: "Changes over 12 months. Gap is demand less businesses, in percentage points. Blue means demand grew faster, orange means businesses did. Demand is sales after inflation. Motor vehicle dealers are left out until April 2028, because SingStat changed what it counts in June 2026."
+    sql: |
+      select industry as "Industry", demand_change as "Demand", businesses_change as "Businesses",
+          case when abs(gap) < 0.005 then 0 else 100 * gap end as "Gap"
+      from marts.fct_industry_position
+      where level = 'industry' and demand_measure = 'sales' and gap is not null
+      order by gap desc
+    settings:
+      table.column_widths: [175, 90, 110, 85]
+      column_settings:
+        '["name","Industry"]': {text_wrapping: true}
+        '["name","Demand"]': {number_style: percent, decimals: 0}
+        '["name","Businesses"]': {number_style: percent, decimals: 0}
+        '["name","Gap"]': {suffix: ' pts', decimals: 0}
+      table.column_formatting:
+        - {columns: [Gap], type: single, operator: '<=', value: -2, color: '#f47230', highlight_row: false}
+        - {columns: [Gap], type: single, operator: '>=', value: 2, color: '#257de0', highlight_row: false}
+
+  - title: Is demand keeping up? Sectors
+    place: [12, 3, 12, 14]
+    display: table
+    link: {column: Sector, to: 2. One industry, filter: industry, using: Sector}
+    note: "Changes over 12 months. Gap is demand less businesses, in percentage points. Blue means demand grew faster, orange means businesses did. Demand is sales for retail and F&B and output (real GDP) elsewhere, both after inflation. Output counts value added, not sales, so it is a stand-in. Sectors without figures are left out."
+    sql: |
+      select industry as "Sector", demand_change as "Demand", businesses_change as "Businesses",
+          case when abs(gap) < 0.005 then 0 else 100 * gap end as "Gap"
+      from marts.fct_industry_position
+      where level = 'sector' and gap is not null
+      order by gap desc
+    settings:
+      table.column_widths: [175, 90, 110, 85]
+      column_settings:
+        '["name","Sector"]': {text_wrapping: true}
+        '["name","Demand"]': {number_style: percent, decimals: 0}
+        '["name","Businesses"]': {number_style: percent, decimals: 0}
+        '["name","Gap"]': {suffix: ' pts', decimals: 0}
+      table.column_formatting:
+        - {columns: [Gap], type: single, operator: '<=', value: -2, color: '#f47230', highlight_row: false}
+        - {columns: [Gap], type: single, operator: '>=', value: 2, color: '#257de0', highlight_row: false}
+
+  - title: How does every industry compare, over a year?
+    place: [0, 17, 24, 12]
+    display: table
+    link: {column: Industry, to: 2. One industry, filter: industry, using: Industry}
+    note: Growth is in the number of businesses. Faster growth says whether demand or the number of businesses grew more. Openings, closures and demand are changes too. Select an industry to see what is behind its figures, or a column heading to sort. Demand is blank where an industry has no figure of its own. Closures compare only the months that are fair to compare.
+    sql: |
+      select
+          industry as "Industry", businesses as "Businesses",
+          businesses_change as "Growth", openings_change as "Openings",
+          case when closures_compared >= 100 then closures_change end as "Closures",
+          demand_change as "Demand",
+          case position when 'no demand figures' then 'No figures'
+              when 'too few businesses' then 'No figures'
+              when 'no fair comparison' then 'No fair comparison'
+              else case position when 'demand growing faster' then 'Demand' when 'businesses growing faster' then 'Businesses'
+                  when 'keeping pace' then 'About the same' else 'Both shrinking' end end as "Faster growth"
+      from marts.fct_industry_position
+      where level = 'industry' and {{sector}} in ('All industries', sector)
+      order by demand_change is null, businesses desc
+    settings:
+      table.column_widths: [135, 102, 85, 92, 88, 82, 118]
+      column_settings:
+        '["name","Industry"]': {text_wrapping: true}
+        '["name","Faster growth"]': {text_wrapping: true}
+        '["name","Growth"]': {number_style: percent, decimals: 0}
+        '["name","Openings"]': {number_style: percent, decimals: 0}
+        '["name","Closures"]': {number_style: percent, decimals: 0}
+        '["name","Demand"]': {number_style: percent, decimals: 0}
+
+  - title: How many businesses open and close?
+    place: [0, 29, 12, 12]
+    display: line
+    note: Totals over 12 months. The gap in closures covers every 12-month total that includes ACRA's distorted months, December 2024 to June 2025. The 2016 to 2017 rise and March 2026 include ACRA clean-ups of dormant businesses.
+    sql: |
+      select
+          month as "Month",
+          openings_12m as "Opened",
+          case when not bool_or(closures_distorted) over (order by month rows 11 preceding) then closures_12m end as "Closed"
+      from marts.fct_industry_monthly
+      where industry = {{sector}} and level in ('economy', 'sector')
+      qualify month >= date '2015-01-01'
+      order by month
+    settings:
+      graph.dimensions: [Month]
+      graph.metrics: [Opened, Closed]
+      graph.x_axis.labels_enabled: false
+      graph.y_axis.labels_enabled: false
+      series_settings:
+        Opened: {color: '#257de0', line.missing: none, line.marker_enabled: false}
+        Closed: {color: '#f47230', line.missing: none, line.marker_enabled: false}
+
+  - title: Where is the number of businesses growing?
+    place: [12, 29, 12, 12]
+    display: row
+    note: Openings less closures over the last 12 months, by sector.
+    sql: |
+      select industry as "Sector", net_12m as "Added"
+      from marts.fct_industry_monthly
+      where is_latest and level = 'sector'
+      order by net_12m desc
+    settings:
+      graph.dimensions: [Sector]
+      graph.metrics: [Added]
+      graph.x_axis.labels_enabled: false
+      graph.y_axis.labels_enabled: false
+      graph.show_values: true
+      series_settings: {Added: {color: '#257de0'}}

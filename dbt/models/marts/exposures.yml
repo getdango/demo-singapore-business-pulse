@@ -1,0 +1,57 @@
+version: 2
+
+# What each dashboard reads, so lineage runs from source to chart.
+# The dashboards themselves are in scripts/dashboards/.
+exposures:
+- name: this_month
+  label: "1. This month"
+  type: dashboard
+  maturity: medium
+  owner: {name: Singapore Business Pulse}
+  description: "Start here. What changed across Singapore's industries in the latest month of data."
+  depends_on:
+  - ref('fct_data_dates')
+  - ref('fct_industry_conditions')
+  - ref('fct_industry_monthly')
+  - ref('fct_industry_position')
+  - ref('fct_insights')
+  - ref('fct_month_summary')
+  - ref('fct_stress')
+- name: one_industry
+  label: "2. One industry"
+  type: dashboard
+  maturity: medium
+  owner: {name: Singapore Business Pulse}
+  description: "One industry or sector at a time, how it compares, what to check and the history behind it."
+  depends_on:
+  - ref('fct_condition_trends')
+  - ref('fct_industry_conditions')
+  - ref('fct_industry_guide')
+  - ref('fct_industry_monthly')
+  - ref('fct_openings_by_code')
+  - ref('fct_shared_addresses')
+- name: compare_industries
+  label: "3. Compare industries"
+  type: dashboard
+  maturity: medium
+  owner: {name: Singapore Business Pulse}
+  description: "How demand, competition and growth compare across industries."
+  depends_on:
+  - ref('fct_industry_monthly')
+  - ref('fct_industry_position')
+- name: survival_and_stress
+  label: "4. Survival and stress"
+  type: dashboard
+  maturity: medium
+  owner: {name: Singapore Business Pulse}
+  description: "How long businesses last by industry, and where strain is showing."
+  depends_on:
+  - ref('fct_condition_trends')
+  - ref('fct_definition_check')
+  - ref('fct_industry_conditions')
+  - ref('fct_industry_monthly')
+  - ref('fct_register_changes')
+  - ref('fct_stress')
+  - ref('fct_strike_offs')
+  - ref('fct_survival')
+  - ref('fct_survival_by_age')

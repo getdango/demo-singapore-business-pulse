@@ -1,0 +1,372 @@
+name: 2. One industry
+description: One industry or sector at a time, how it compares, what to check and the history behind it.
+
+filters:
+  - {id: industry, name: Industry or sector, choices: industries, default: Food and beverage}
+
+cards:
+  - place: [0, 0, 24, 3]
+    text: |
+      # How is one industry doing?
+
+      **Pick an industry above.** A sector mixes very different businesses, so choose the closest match. The first two tables are the short answer, and the charts show where it comes from.
+
+  - title: How does it compare with the whole economy?
+    place: [0, 3, 24, 8]
+    display: table
+    note: Better and worse are for a business in this industry, against all industries together. Crowding is worse when businesses grow at least 2 points faster than demand in the same industry, because growing along with your market isn't crowding. Across means the figure covers a wider group. Closures compare only the months that are fair to compare.
+    sql: |
+      select topic as "Question", answer as "This industry", comparison as "All industries", coalesce(verdict, '') as "Here it is"
+      from marts.fct_industry_guide
+      where industry = {{industry}} and part = 'figures'
+      qualify row_number() over (partition by position order by level = 'industry') = 1
+      order by position
+    settings:
+      table.column_widths: [155, 245, 185, 100]
+      column_settings:
+        '["name","This industry"]': {text_wrapping: true}
+        '["name","All industries"]': {text_wrapping: true}
+      table.column_formatting:
+        - {columns: [Here it is], type: single, operator: '=', value: worse, color: '#f47230', highlight_row: false}
+        - {columns: [Here it is], type: single, operator: '=', value: better, color: '#257de0', highlight_row: false}
+
+  - title: What should you check?
+    place: [0, 11, 24, 8]
+    display: table
+    note: The figure that stands out most for each reader, and a question it raises. These are national figures for a whole industry, so use them to decide what to ask, not whether to go ahead.
+    sql: |
+      select topic as "If you're", answer as "Check", comparison as "Because"
+      from marts.fct_industry_guide
+      where industry = {{industry}} and part = 'checks'
+      qualify row_number() over (partition by position order by level = 'industry') = 1
+      order by position
+    settings:
+      table.column_widths: [150, 205, 340]
+      column_settings:
+        '["name","Check"]': {text_wrapping: true}
+        '["name","Because"]': {text_wrapping: true}
+
+  - place: [0, 19, 24, 1]
+    heading: true
+    text: Over the last year
+
+  - title: Is it getting easier or harder?
+    place: [0, 20, 15, 11]
+    display: table
+    note: Latest 12 months against the 12 before. Across group means the figure covers a wider group, named in the next column, so it may not be true of this industry. More businesses counts as harder only when their number grows at least 2 points faster than sales or output. Receipts and job cuts are shown but not rated. Changes under 2% count as little change (10% for closures, 0.2 points for vacancies).
+    sql: |
+      select condition as "Condition", change_text as "Change", 
+          case when applies_to = 'wider group' and direction in ('easier', 'harder') then direction || ' across group' else direction end
+              as "Effect", covers as "Figure covers",
+          strftime(latest_month, '%b %Y') as "Up to"
+      from marts.fct_industry_conditions
+      where industry = {{industry}}
+      order by position
+    settings:
+      table.column_widths: [150, 95, 150, 130, 95]
+      column_settings:
+        '["name","Condition"]': {text_wrapping: true}
+        '["name","Figure covers"]': {text_wrapping: true}
+      table.column_formatting:
+        - {columns: [Effect], type: single, operator: '=', value: harder, color: '#f47230', highlight_row: false}
+        - {columns: [Effect], type: single, operator: '=', value: easier, color: '#257de0', highlight_row: false}
+
+  - title: Are sales keeping up with businesses?
+    place: [15, 20, 9, 11]
+    display: line
+    note: Sales after inflation and the number of businesses, both set to 100 in the first month shown. The dip in 2020 and 2021 is COVID. Industries outside retail and F&B have no sales line.
+    sql: |
+      with recent as (
+          select month, sales_12m, active_estimate
+          from marts.fct_industry_monthly
+          where industry = {{industry}} and month >= date '2019-01-01'
+      )
+      select
+          month as "Month",
+          100 * sales_12m / first(sales_12m) over (order by month) as "Sales",
+          100 * active_estimate / first(active_estimate) over (order by month) as "Businesses"
+      from recent
+      order by month
+    settings:
+      graph.dimensions: [Month]
+      graph.metrics: [Sales, Businesses]
+      graph.x_axis.labels_enabled: false
+      graph.y_axis.labels_enabled: false
+      graph.y_axis.auto_range: true
+      graph.y_axis.unpin_from_zero: true
+      column_settings:
+        '["name","Sales"]': {decimals: 0}
+        '["name","Businesses"]': {decimals: 0}
+      series_settings:
+        Sales: {color: '#257de0', line.missing: none, line.marker_enabled: false}
+        Businesses: {color: '#f47230', line.missing: none, line.marker_enabled: false}
+
+  - place: [0, 31, 24, 1]
+    heading: true
+    text: Openings and closures
+
+  - title: How many open and close in this industry?
+    place: [0, 32, 12, 9]
+    display: line
+    note: Totals over 12 months. The gap in closures covers every 12-month total that includes ACRA's distorted months, December 2024 to June 2025. March 2026 includes an ACRA clean-up.
+    sql: |
+      select
+          month as "Month",
+          openings_12m as "Opened",
+          case when not bool_or(closures_distorted) over (order by month rows 11 preceding) then closures_12m end as "Closed"
+      from marts.fct_industry_monthly
+      where industry = {{industry}}
+      qualify month >= date '2015-01-01'
+      order by month
+    settings:
+      graph.dimensions: [Month]
+      graph.metrics: [Opened, Closed]
+      graph.x_axis.labels_enabled: false
+      graph.y_axis.labels_enabled: false
+      series_settings:
+        Opened: {color: '#257de0', line.missing: none, line.marker_enabled: false}
+        Closed: {color: '#f47230', line.missing: none, line.marker_enabled: false}
+
+  - title: How unusual is the change?
+    place: [12, 32, 12, 9]
+    display: line
+    note: Change over a year in 12-month totals of new businesses. A headline needs an industry to pull well away from the economy line.
+    sql: |
+      select
+          month as "Month",
+          max(openings_change) filter (where industry = {{industry}}) as "This industry",
+          max(openings_change) filter (where level = 'economy' and {{industry}} <> 'All industries') as "All industries"
+      from marts.fct_industry_monthly
+      where month >= date '2015-01-01'
+      group by month
+      order by month
+    settings:
+      graph.dimensions: [Month]
+      graph.metrics: [This industry, All industries]
+      graph.x_axis.labels_enabled: false
+      graph.y_axis.labels_enabled: false
+      column_settings:
+        '["name","This industry"]': {number_style: percent, decimals: 0}
+        '["name","All industries"]': {number_style: percent, decimals: 0}
+      series_settings:
+        This industry: {color: '#257de0', line.missing: none, line.marker_enabled: false}
+        All industries: {color: '#f47230', line.missing: none, line.marker_enabled: false}
+
+  - title: Which kinds of business are behind the change?
+    place: [0, 41, 12, 13]
+    display: row
+    note: New businesses in the latest 12 months less the 12 before, for the 12 kinds of business that changed most. The table has their full names. Counted from ACRA's register, so totals can differ slightly from SingStat's.
+    sql: |
+      select "Kind of business", "Added" from (
+          select
+              ssic_code || ' ' || case when length(title) > 27 then rtrim(left(title, 26)) || '…' else title end as "Kind of business",
+              added as "Added"
+          from marts.fct_openings_by_code
+          where {{industry}} in ('All industries', sector, industry) and added <> 0
+          order by abs(added) desc
+          limit 12
+      )
+      order by "Added" desc
+    settings:
+      graph.dimensions: [Kind of business]
+      graph.metrics: [Added]
+      graph.x_axis.labels_enabled: false
+      graph.y_axis.labels_enabled: false
+      graph.show_values: true
+      series_settings: {Added: {color: '#257de0'}}
+
+  - title: How did each kind change?
+    place: [12, 41, 12, 13]
+    display: table
+    note: New businesses in the latest 12 months against the 12 before. Singapore updated its industry codes in 2025, and new businesses began using them in May 2026. A new or redefined code can move businesses from one kind to another without anything changing on the ground.
+    sql: |
+      select
+          title as "Kind of business", openings_12m as "Opened", openings_12m_before as "Year earlier",
+          case when meaning_changed then change_2025 else '' end as "2025 code"
+      from marts.fct_openings_by_code
+      where {{industry}} in ('All industries', sector, industry) and openings_12m + openings_12m_before > 0
+      order by abs(added) desc
+      limit 100
+    settings:
+      table.column_widths: [195, 90, 115, 110]
+      column_settings:
+        '["name","Kind of business"]': {text_wrapping: true}
+        '["name","2025 code"]': {text_wrapping: true}
+
+  - place: [0, 54, 24, 1]
+    heading: true
+    text: Conditions (scales do not start at zero, and 2020 and 2021 are COVID)
+
+  - title: Sales after inflation
+    place: [0, 55, 8, 8]
+    display: line
+    note: Average of the latest 12 months, 2025 = 100. Retail and F&B only. Takeaway kiosks share a figure with food courts and other eating places.
+    sql: |
+      select month as "Month", value as "Latest 12 months"
+      from marts.fct_condition_trends
+      where industry = {{industry}} and measure = 'sales' and month >= date '2015-01-01'
+      order by month
+    settings:
+      graph.dimensions: [Month]
+      graph.metrics: [Latest 12 months]
+      graph.x_axis.labels_enabled: false
+      graph.y_axis.labels_enabled: false
+      graph.y_axis.auto_range: true
+      graph.y_axis.unpin_from_zero: true
+      column_settings:
+        '["name","Latest 12 months"]': {decimals: 1}
+      series_settings:
+        Latest 12 months: {color: '#257de0', line.missing: none, line.marker_enabled: false}
+
+  - title: Output after inflation
+    place: [8, 55, 8, 8]
+    display: line
+    note: Real GDP in an average quarter over the latest year, in $ million at 2015 prices. It counts value added, not sales. An industry without its own figure shows the one for its wider group. The Figure covers column above says which.
+    sql: |
+      select month as "Month", value as "Latest 12 months"
+      from marts.fct_condition_trends
+      where industry = {{industry}} and measure = 'output' and month >= date '2015-01-01'
+      order by month
+    settings:
+      graph.dimensions: [Month]
+      graph.metrics: [Latest 12 months]
+      graph.x_axis.labels_enabled: false
+      graph.y_axis.labels_enabled: false
+      graph.y_axis.auto_range: true
+      graph.y_axis.unpin_from_zero: true
+      column_settings:
+        '["name","Latest 12 months"]': {decimals: 0}
+      series_settings:
+        Latest 12 months: {color: '#257de0', line.missing: none, line.marker_enabled: false}
+
+  - title: Operating profit
+    place: [16, 55, 8, 8]
+    display: line
+    note: Operating surplus in an average quarter over the latest year, in $ million and current prices. An industry without its own figure shows the one for its wider group. The Figure covers column above says which.
+    sql: |
+      select month as "Month", value as "Latest 12 months"
+      from marts.fct_condition_trends
+      where industry = {{industry}} and measure = 'operating_surplus' and month >= date '2015-01-01'
+      order by month
+    settings:
+      graph.dimensions: [Month]
+      graph.metrics: [Latest 12 months]
+      graph.x_axis.labels_enabled: false
+      graph.y_axis.labels_enabled: false
+      graph.y_axis.auto_range: true
+      graph.y_axis.unpin_from_zero: true
+      column_settings:
+        '["name","Latest 12 months"]': {decimals: 0}
+      series_settings:
+        Latest 12 months: {color: '#257de0', line.missing: none, line.marker_enabled: false}
+
+  - title: Labour cost per unit of output
+    place: [0, 63, 8, 8]
+    display: line
+    note: Average quarterly index over the latest year. A rise makes it harder. An industry without its own figure shows the one for its wider group. The Figure covers column above says which.
+    sql: |
+      select month as "Month", value as "Latest 12 months"
+      from marts.fct_condition_trends
+      where industry = {{industry}} and measure = 'unit_labour_cost' and month >= date '2015-01-01'
+      order by month
+    settings:
+      graph.dimensions: [Month]
+      graph.metrics: [Latest 12 months]
+      graph.x_axis.labels_enabled: false
+      graph.y_axis.labels_enabled: false
+      graph.y_axis.auto_range: true
+      graph.y_axis.unpin_from_zero: true
+      column_settings:
+        '["name","Latest 12 months"]': {decimals: 1}
+      series_settings:
+        Latest 12 months: {color: '#257de0', line.missing: none, line.marker_enabled: false}
+
+  - title: Job vacancy rate
+    place: [8, 63, 8, 8]
+    display: line
+    note: Vacancies as a percentage of all jobs, filled or not. Average quarter over the latest year. A rise means staff are harder to find. An industry without its own figure shows the one for its wider group. The Figure covers column above says which.
+    sql: |
+      select month as "Month", value as "Latest 12 months"
+      from marts.fct_condition_trends
+      where industry = {{industry}} and measure = 'vacancy_rate' and month >= date '2015-01-01'
+      order by month
+    settings:
+      graph.dimensions: [Month]
+      graph.metrics: [Latest 12 months]
+      graph.x_axis.labels_enabled: false
+      graph.y_axis.labels_enabled: false
+      graph.y_axis.auto_range: true
+      graph.y_axis.unpin_from_zero: true
+      column_settings:
+        '["name","Latest 12 months"]': {decimals: 1}
+      series_settings:
+        Latest 12 months: {color: '#257de0', line.missing: none, line.marker_enabled: false}
+
+  - title: Commercial rent
+    place: [16, 63, 8, 8]
+    display: line
+    note: Average quarterly index over the latest year, for the type of property this industry mostly uses. Blank where none fits.
+    sql: |
+      select month as "Month", value as "Latest 12 months"
+      from marts.fct_condition_trends
+      where industry = {{industry}} and measure = 'rent_index' and month >= date '2015-01-01'
+      order by month
+    settings:
+      graph.dimensions: [Month]
+      graph.metrics: [Latest 12 months]
+      graph.x_axis.labels_enabled: false
+      graph.y_axis.labels_enabled: false
+      graph.y_axis.auto_range: true
+      graph.y_axis.unpin_from_zero: true
+      column_settings:
+        '["name","Latest 12 months"]': {decimals: 1}
+      series_settings:
+        Latest 12 months: {color: '#257de0', line.missing: none, line.marker_enabled: false}
+
+  - place: [0, 71, 24, 1]
+    heading: true
+    text: Checks that can change the story
+
+  - title: Are sales up, or only prices?
+    place: [0, 72, 12, 9]
+    display: line
+    note: Average sales over 12 months, with 2025 = 100. Where the orange line rises faster than the blue one, customers are paying more rather than buying more. Retail and F&B only.
+    sql: |
+      select month as "Month", sales_12m as "After inflation", sales_value_12m as "In current prices"
+      from marts.fct_industry_monthly
+      where industry = {{industry}} and month >= date '2015-01-01' and sales_12m is not null
+      order by month
+    settings:
+      graph.dimensions: [Month]
+      graph.metrics: [After inflation, In current prices]
+      graph.x_axis.labels_enabled: false
+      graph.y_axis.labels_enabled: false
+      graph.y_axis.auto_range: true
+      graph.y_axis.unpin_from_zero: true
+      column_settings:
+        '["name","After inflation"]': {decimals: 0}
+        '["name","In current prices"]': {decimals: 0}
+      series_settings:
+        After inflation: {color: '#257de0', line.missing: none, line.marker_enabled: false}
+        In current prices: {color: '#f47230', line.missing: none, line.marker_enabled: false}
+
+  - title: Do shared office addresses change the picture?
+    place: [12, 72, 12, 9]
+    display: line
+    note: Change over a year in new businesses, with and without those at shared office addresses (postal codes with 1,000 or more live businesses). If the lines move together, shared addresses aren't behind the change. Addresses are today's.
+    sql: |
+      select month as "Month", openings_change as "All new businesses", openings_change_elsewhere as "Without shared addresses"
+      from marts.fct_shared_addresses
+      where industry = {{industry}} and month >= date '2018-01-01'
+      order by month
+    settings:
+      graph.dimensions: [Month]
+      graph.metrics: [All new businesses, Without shared addresses]
+      graph.x_axis.labels_enabled: false
+      graph.y_axis.labels_enabled: false
+      column_settings:
+        '["name","All new businesses"]': {number_style: percent, decimals: 0}
+        '["name","Without shared addresses"]': {number_style: percent, decimals: 0}
+      series_settings:
+        All new businesses: {color: '#257de0', line.missing: none, line.marker_enabled: false}
+        Without shared addresses: {color: '#f47230', line.missing: none, line.marker_enabled: false}
