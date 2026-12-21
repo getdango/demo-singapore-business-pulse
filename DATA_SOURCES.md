@@ -1,7 +1,7 @@
 # Data sources and licences
 
-Who publishes each source, what we use it for, and what we may do with it. Licence terms were last read on 21 December 2026
-(SingStat's on 20 December). Check them again before reusing anything, because they can change.
+Who publishes each source, what we use it for, and what we may do with it. Licence terms were last read on 22 December 2026.
+Check them again before reusing anything, because they can change.
 
 | Publisher | Data | Where | Terms |
 | --- | --- | --- | --- |
@@ -9,8 +9,8 @@ Who publishes each source, what we use it for, and what we may do with it. Licen
 | Singapore Department of Statistics (SingStat) | Openings and closures, sales, receipts, operating surplus, GDP and labour cost | data.gov.sg, datasets below | Open Data Licence |
 | Ministry of Manpower (MOM) | Job vacancy rates and retrenchments | data.gov.sg, datasets below | Open Data Licence |
 | Urban Redevelopment Authority (URA) | Commercial rental index | data.gov.sg, dataset below | Open Data Licence |
-| SingStat | SSIC 2025 code list, in `dbt/seeds/ssic_codes.csv` | [SingStat](https://www.singstat.gov.sg/standard-classifications/national-classifications/singapore-standard-industrial-classification-ssic) | [SingStat's terms](https://www.singstat.gov.sg/terms-of-use): credit the source and reproduce accurately |
-| ACRA | Final Gazette strike-off notices (PDFs) | [ACRA's website](https://www.acra.gov.sg/resources/gazettes/final-gazette/) | **[ACRA's website terms](https://www.acra.gov.sg/terms-of-use/). See below** |
+| SingStat | SSIC 2025 code list, in `dbt/seeds/ssic_codes.csv` | SingStat (`www.singstat.gov.sg/standard-classifications/national-classifications/singapore-standard-industrial-classification-ssic`) | SingStat's terms (`www.singstat.gov.sg/terms-of-use`): credit the source and reproduce accurately |
+| ACRA | Final Gazette strike-off notices (PDFs) | ACRA's website (`www.acra.gov.sg/resources/gazettes/final-gazette/`) | **ACRA's website terms (`www.acra.gov.sg/terms-of-use/`). See below** |
 
 ## Terms
 
