@@ -11,6 +11,7 @@ These dashboards have filters, text and links, so they are loaded here rather th
 
 import csv
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -21,6 +22,11 @@ from dango.visualization.dashboard_manager import DashboardManager
 
 PROJECT = Path(__file__).resolve().parent.parent
 COLLECTION = "Shared"
+
+# On a server, Dango finds the Metabase login only with this set. Its own service sets it, but a
+# command you run yourself doesn't have it.
+if PROJECT == Path("/srv/dango/project"):
+    os.environ.setdefault("DANGO_CLOUD_MODE", "true")
 
 
 class Metabase:
