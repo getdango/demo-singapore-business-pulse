@@ -17,6 +17,8 @@ dango-backup-*
 .dlt/*.tmp
 .dango/dev/
 .dango/snapshots/
+.dango/cloud.yml
+.dango/cloud_key*
 .dango/*.pid
 .dango/*.log
 .dango/auth.yml

@@ -93,3 +93,9 @@ monitors:
   alert_threshold: 40.0
   drill_down:
   - kind
+- name: acra_checks_row_count
+  source_table: raw_acra.checks
+  value_expression: COUNT(*)
+  compare: week_over_week
+  alert_threshold: 25.0
+  drill_down: []
