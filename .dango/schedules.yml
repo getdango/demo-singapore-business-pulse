@@ -6,7 +6,7 @@
 # Write weekdays as names (mon), which can't be misread.
 #
 # `sync` loads a source, then rebuilds only the tables that depend on it. ACRA and the Gazette
-# skip anything that hasn't changed, so checking often is cheap.
+# don't download anything that hasn't changed, so a check takes a few minutes, mostly rebuilding.
 
 schedules:
   # Published mid-month. Checked daily, so a new month is picked up within a day.
