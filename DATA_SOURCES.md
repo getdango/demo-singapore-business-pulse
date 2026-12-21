@@ -1,7 +1,7 @@
 # Data sources and licences
 
-Who publishes each source, what we use it for, and what we may do with it. Licence terms were read on 20 December 2026. Check them
-again before reusing anything, because they can change.
+Who publishes each source, what we use it for, and what we may do with it. Licence terms were last read on 21 December 2026
+(SingStat's on 20 December). Check them again before reusing anything, because they can change.
 
 | Publisher | Data | Where | Terms |
 | --- | --- | --- | --- |

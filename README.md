@@ -197,3 +197,7 @@ through [data.gov.sg](https://data.gov.sg). This project isn't affiliated with a
 
 [DATA_SOURCES.md](DATA_SOURCES.md) lists every dataset and its licence. ACRA's Gazette notices
 aren't open data, so check their terms before reusing them.
+
+## Licence
+
+The code is under the [Apache License 2.0](LICENSE), the same as Dango. The data is not: see [DATA_SOURCES.md](DATA_SOURCES.md).
