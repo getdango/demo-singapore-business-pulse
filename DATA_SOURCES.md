@@ -10,13 +10,8 @@ Check them again before reusing anything, because they can change.
 | Ministry of Manpower (MOM) | Job vacancy rates and retrenchments | data.gov.sg, datasets below | Open Data Licence |
 | Urban Redevelopment Authority (URA) | Commercial rental index | data.gov.sg, dataset below | Open Data Licence |
 | SingStat | SSIC 2025 code list, in `dbt/seeds/ssic_codes.csv` | SingStat (`www.singstat.gov.sg/standard-classifications/national-classifications/singapore-standard-industrial-classification-ssic`) | SingStat's terms (`www.singstat.gov.sg/terms-of-use`): credit the source and reproduce accurately |
-| ACRA | Final Gazette strike-off notices (PDFs) | ACRA's website (`www.acra.gov.sg/resources/gazettes/final-gazette/`) | **ACRA's website terms (`www.acra.gov.sg/terms-of-use/`). See below** |
 
 ## Terms
-
-**The Gazette notices are not open data.** ACRA's website terms allow one copy for personal, non-commercial use, and ask for written
-permission for anything else. This project keeps no copy of the notices in its repo and shows only totals by industry. If you run it
-yourself, check that your use fits those terms, or turn the `gazette` source off.
 
 **The Open Data Licence** ([version 1.0](https://data.gov.sg/open-data-licence)) allows commercial and non-commercial use, changes and
 redistribution. In return:

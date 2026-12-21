@@ -1,8 +1,8 @@
 -- What happened to businesses on ACRA's register each month, by industry.
 --
 -- ACRA publishes no history, so most of this comes from comparing two monthly releases. Those columns
--- are blank for the first release we saved (November 2026), not zero. Registrations and strike-offs have
--- dates of their own, so they are filled in from the start.
+-- are blank for the first release we saved (November 2026), not zero. Registrations have a date
+-- of their own, so they are filled in from the start.
 --
 -- Industry is the one a business lists now, so "joined" counts businesses that switched into it.
 
@@ -19,7 +19,6 @@ events as (
         events.event_month as month,
         unnest(['all', events.sector_id, events.industry_id]) as industry_id,
         events.event,
-        events.date_source,
         events.from_value
     from {{ ref('int_entity_events') }} as events
     where events.event_month in (select data_month from releases)
@@ -41,8 +40,7 @@ counted as (
         month,
         industry_id,
         count(*) filter (event = 'opened') as registered,
-        count(*) filter (event = 'closed' and date_source = 'gazette') as struck_off,
-        count(*) filter (event = 'closed' and date_source = 'snapshot') as closed_other,
+        count(*) filter (event = 'closed') as closed,
         count(*) filter (event = 'started closing') as started_closing,
         count(*) filter (event = 'returned to live') as returned,
         -- A change of code inside the same industry isn't a move.
@@ -65,8 +63,7 @@ select
     industries.level,
     industries.industry,
     coalesce(counted.registered, 0) as registered,
-    coalesce(counted.struck_off, 0) as struck_off,
-    case when releases.release_number > 1 then coalesce(counted.closed_other, 0) end as closed_other,
+    case when releases.release_number > 1 then coalesce(counted.closed, 0) end as closed,
     case when releases.release_number > 1 then coalesce(counted.started_closing, 0) end as started_closing,
     case when releases.release_number > 1 then coalesce(counted.returned, 0) end as returned,
     case when releases.release_number > 1 and industries.level <> 'economy'

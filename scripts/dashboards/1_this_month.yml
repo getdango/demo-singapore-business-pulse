@@ -166,4 +166,4 @@ cards:
   # data.gov.sg's licence asks for this notice wherever the data is used. Keep it.
   - place: [0, 60, 24, 3]
     text: |
-      **Sources.** Contains information from ACRA's Information on Corporate Entities and from statistics published by the Singapore Department of Statistics, the Ministry of Manpower and the Urban Redevelopment Authority, accessed daily or weekly from data.gov.sg and made available under the terms of the [Singapore Open Data Licence version 1.0](https://data.gov.sg/open-data-licence). Strike-off dates come from ACRA's Final Gazette notices. No agency endorses this project.
+      **Sources.** Contains information from ACRA's Information on Corporate Entities and from statistics published by the Singapore Department of Statistics, the Ministry of Manpower and the Urban Redevelopment Authority, accessed daily or weekly from data.gov.sg and made available under the terms of the [Singapore Open Data Licence version 1.0](https://data.gov.sg/open-data-licence). No agency endorses this project.

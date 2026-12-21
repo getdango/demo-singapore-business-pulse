@@ -58,18 +58,3 @@ select
     null,
     case when missing.entities = 0 then 'fine' else 'look closer' end
 from missing
-
-union all
-
--- One notice, from September 2023, is a scan with no text. More than that means something changed.
-select
-    'Gazette notices that could not be read',
-    (select year(max(data_month)) from {{ ref('int_entities_current') }}),
-    'all',
-    'All industries',
-    count(*),
-    0,
-    null,
-    case when count(*) <= 1 then 'fine' else 'look closer' end
-from {{ ref('stg_gazette__documents') }}
-where problem is not null

@@ -187,35 +187,19 @@ def age_data(conn):
         with companies as (
             select
                 case when industry in ('Restaurants', 'Cafes') then industry else 'Every other industry' end as kind,
-                registered_on,
-                struck_off_on,
-                coalesce(struck_off_on, (select max(struck_off_on) from intermediate.int_entities_current)) as followed_until
+                date_diff('month', registered_on, last_day(data_month) + interval 1 day) // 12 as age,
+                status_group = 'live' as is_open
             from intermediate.int_entities_current
             inner join seeds.industries using (industry_id)
-            where entity_type_group = 'company' and registered_on >= date '2000-01-01'
-                -- Closed some other way, so there is no exact date.
-                and (status_group = 'live' or struck_off_on is not null)
-        ),
-        -- One row for each year of life, counting only the part of it since January 2021.
-        years as (
-            select
-                kind, age, struck_off_on,
-                registered_on + to_years(age::int) as starts,
-                registered_on + to_years(age::int + 1) as ends,
-                followed_until
-            from companies cross join range(0, 15) as ages(age)
+            where entity_type_group = 'company' and status_group <> 'converted'
         )
-        select
-            kind, age,
-            count(*) filter (struck_off_on >= starts and struck_off_on < ends and struck_off_on >= date '2021-01-01') as closed,
-            sum(greatest(0, date_diff('day',
-                greatest(starts, timestamp '2021-01-01'), least(ends, followed_until::timestamp)))) / 365.25 as company_years
-        from years
-        group by all
+        select kind, age, count(*) as started, avg(is_open::int) as share_open
+        from companies
+        where age between 1 and 10
+        group by kind, age
         order by kind, age
         """
     ).fetchdf()
-    ages["rate"] = ages.closed / ages.company_years
     return (ages,)
 
 
@@ -224,20 +208,15 @@ def year_data(conn):
     # The same five months each year. They avoid ACRA's pause (December 2024 to June 2025) and its March 2026 clean-up.
     by_year = conn.execute(
         """
-        with companies as (
-            select if(industry = 'Restaurants', industry, 'Every other industry') as kind, registered_on, struck_off_on
-            from intermediate.int_entities_current
-            inner join seeds.industries using (industry_id)
-            where entity_type_group = 'company' and (status_group = 'live' or struck_off_on is not null)
-        )
         select
-            kind, year::int as year,
-            count(*) filter (struck_off_on between make_date(year::int, 7, 1) and make_date(year::int, 11, 30)) as closed,
-            closed / count(*) * 12 / 5 as rate
-        from companies cross join range(2021, 2027) as years(year)
-        where registered_on < make_date(year::int, 7, 1) and registered_on >= make_date(year::int - 6, 7, 1)
-            and (struck_off_on is null or struck_off_on >= make_date(year::int, 7, 1))
+            if(industry = 'Restaurants', industry, 'All industries') as kind,
+            year(month)::int as year,
+            sum(closures) as closed,
+            sum(closures) / avg(active_estimate) * 12 / 5 as rate
+        from marts.fct_industry_monthly
+        where industry in ('Restaurants', 'All industries') and month(month) between 7 and 11 and month >= date '2014-01-01'
         group by all
+        having count(closures) = 5
         order by year, kind
         """
     ).fetchdf()
@@ -247,17 +226,13 @@ def year_data(conn):
 @app.cell
 def age_chart(BLUE, GREY, ORANGE, ages, alt, by_year, conn, mo):
     _kinds = ["Restaurants", "Cafes", "Every other industry"]
-
-    def _rate(kind, first, last):
-        years = ages[(ages.kind == kind) & ages.age.between(first, last)]
-        return years.closed.sum() / years.company_years.sum()
-
+    _open = ages.pivot(index="age", columns="kind", values="share_open")
     _chart = (
         alt.Chart(ages)
         .mark_line(strokeWidth=2, point=True)
         .encode(
             x=alt.X("age:O", title="Years since the company was registered", axis=alt.Axis(labelAngle=0)),
-            y=alt.Y("rate:Q", title="Struck off in that year of life", axis=alt.Axis(format="%")),
+            y=alt.Y("share_open:Q", title="Still open", axis=alt.Axis(format="%"), scale=alt.Scale(domain=[0, 1])),
             color=alt.Color(
                 "kind:N",
                 title=None,
@@ -267,14 +242,15 @@ def age_chart(BLUE, GREY, ORANGE, ages, alt, by_year, conn, mo):
             tooltip=[
                 alt.Tooltip("kind:N", title="Industry"),
                 alt.Tooltip("age:O", title="Years old"),
-                alt.Tooltip("rate:Q", format=".1%", title="Struck off"),
-                alt.Tooltip("closed:Q", format=",", title="Companies"),
+                alt.Tooltip("share_open:Q", format=".0%", title="Still open"),
+                alt.Tooltip("started:Q", format=",", title="Companies registered"),
             ],
         )
         .properties(height=300, width="container")
     )
     _wide = by_year.pivot(index="year", columns="kind", values="rate")
-    _first, _latest = _wide.iloc[0], _wide.iloc[-1]
+    _latest, _before = _wide.iloc[-1], _wide.iloc[:-1]
+    _years_above = int((_before.Restaurants > _before["All industries"]).sum())
     _closures, _to = conn.execute(
         """
         select closures_change, strftime(month, '%B')
@@ -286,18 +262,18 @@ def age_chart(BLUE, GREY, ORANGE, ages, alt, by_year, conn, mo):
         .mark_line(strokeWidth=2, point=True)
         .encode(
             x=alt.X("year:O", title="July to November of each year", axis=alt.Axis(labelAngle=0)),
-            y=alt.Y("rate:Q", title="Struck off, yearly rate", axis=alt.Axis(format="%"), scale=alt.Scale(domainMin=0)),
+            y=alt.Y("rate:Q", title="Closed, yearly rate", axis=alt.Axis(format="%"), scale=alt.Scale(domainMin=0)),
             color=alt.Color(
                 "kind:N",
                 title=None,
-                scale=alt.Scale(domain=["Restaurants", "Every other industry"], range=[BLUE, GREY]),
+                scale=alt.Scale(domain=["Restaurants", "All industries"], range=[BLUE, GREY]),
                 legend=alt.Legend(orient="top", labelLimit=300),
             ),
             tooltip=[
                 alt.Tooltip("kind:N", title="Industry"),
                 alt.Tooltip("year:O", title="Year"),
-                alt.Tooltip("rate:Q", format=".1%", title="Struck off"),
-                alt.Tooltip("closed:Q", format=",", title="Companies"),
+                alt.Tooltip("rate:Q", format=".1%", title="Closed"),
+                alt.Tooltip("closed:Q", format=",", title="Businesses"),
             ],
         )
         .properties(height=240, width="container")
@@ -308,26 +284,22 @@ def age_chart(BLUE, GREY, ORANGE, ages, alt, by_year, conn, mo):
                 f"""
 ## 3. Restaurants haven't closed more often than others, but closures rose this year
 
-After the first year, about **{_rate("Restaurants", 1, 6):.0%}** of restaurant companies are struck off each year until they
-are seven, then about {_rate("Restaurants", 7, 14):.0%}. Over the whole period that is no worse than companies in other industries
-({_rate("Every other industry", 1, 6):.0%}, then {_rate("Every other industry", 7, 14):.0%}). Cafes do a little worse
-({_rate("Cafes", 1, 6):.0%}, then {_rate("Cafes", 7, 14):.0%}).
+Of restaurant companies registered five to six years ago, **{_open.Restaurants.loc[5]:.0%}** are still open. That is no worse than
+companies in other industries ({_open["Every other industry"].loc[5]:.0%}). Cafes do a little worse ({_open.Cafes.loc[5]:.0%}).
 
-**This year they caught up.** The second chart follows companies up to six years old through the same five months each year.
-Restaurants ran at {_first.Restaurants:.1%} a year in {_first.name}, well below other industries ({_first["Every other industry"]:.1%}). In
-{_latest.name} they ran at {_latest.Restaurants:.1%}, against {_latest["Every other industry"]:.1%}. Counting every type of business, restaurant
-closures from July to {_to} were {_closures:+.0%} on a year earlier.
+**This year restaurants caught up.** The second chart counts every type of business closing in the same five months each year.
+In {_latest.name} restaurants closed at a rate of {_latest.Restaurants:.1%} a year, against {_latest["All industries"]:.1%} for all industries. Their
+highest rate before that, back to {_before.index[0]}, was {_before.Restaurants.max():.1%}, and they were above the overall rate in
+{"none" if _years_above == 0 else _years_above} of those {len(_before)} years. From July to {_to}, restaurant closures were {_closures:+.0%} on a year earlier.
 
-It is one year, and the rate jumps around: it was also about {_wide.Restaurants.loc[2024]:.0%} in 2024, then fell. So far the pressure has shown up
-more as thinner average sales than as closures. Strike-off comes
-after trading stops, often by a year or more, so it shows trouble late.
+It is one year, and the rate jumps around. A closure is often recorded months after trading stops, so it shows trouble late.
 """
             ),
             _chart,
             _trend,
             mo.md(
-                "*Companies only, since January 2021. Companies that were wound up are left out, because "
-                "the register gives no date for them.*"
+                "*First chart: companies on ACRA's latest register, by age. Each point is a different group of companies, so the "
+                "line can rise as well as fall. Second chart: SingStat's closures, divided by our estimate of live businesses.*"
             ),
         ]
     )
@@ -386,7 +358,7 @@ def so_what(mo):
 - **If you're opening a restaurant:** plan on taking share from others, not on a growing market. Test the plan against higher
   wages before higher rent.
 - **If you lease to or lend to restaurants:** check sales per outlet rather than the number of openings, and
-  look out for late annual filings, which tend to come before a strike-off.
+  look out for late annual filings. Companies that file late are more likely to close.
 - **What this can't tell you:** how any one location is doing, how many outlets a business runs, or why a particular
   restaurant closed. ACRA's addresses are registered offices, so they don't show where restaurants trade.
 

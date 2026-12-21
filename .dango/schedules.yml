@@ -5,8 +5,8 @@
 #
 # Write weekdays as names (mon), which can't be misread.
 #
-# `sync` loads a source, then rebuilds only the tables that depend on it. ACRA and the Gazette
-# don't download anything that hasn't changed, so a check takes a few minutes, mostly rebuilding.
+# `sync` loads a source, then rebuilds only the tables that depend on it. ACRA doesn't
+# download anything that hasn't changed, so a check takes a few minutes, mostly rebuilding.
 
 schedules:
   # Published mid-month. Checked daily, so a new month is picked up within a day.
@@ -26,14 +26,6 @@ schedules:
     sources: [singstat]
     timeout_minutes: 30
     notify_on: [failure, stale]
-
-  - name: gazette_weekly
-    type: sync
-    cron: "0 8 * * mon"
-    timezone: Asia/Singapore
-    sources: [gazette]
-    timeout_minutes: 60
-    notify_on: [failure]
 
   # Quarterly figures, so once a week is plenty.
   - name: mom_ura_weekly

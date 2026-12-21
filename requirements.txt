@@ -1,4 +1,2 @@
 # Needed by custom_sources/acra.py
 pyarrow>=18,<24
-# Needed by custom_sources/gazette.py
-pypdf>=6,<7

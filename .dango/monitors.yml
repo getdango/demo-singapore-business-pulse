@@ -46,18 +46,6 @@ monitors:
   compare: week_over_week
   alert_threshold: 10.0
   drill_down: []
-- name: gazette_documents_row_count
-  source_table: raw_gazette.documents
-  value_expression: COUNT(*)
-  compare: week_over_week
-  alert_threshold: 10.0
-  drill_down: []
-- name: gazette_struck_off_row_count
-  source_table: raw_gazette.struck_off
-  value_expression: COUNT(*)
-  compare: week_over_week
-  alert_threshold: 10.0
-  drill_down: []
 - name: live_businesses
   source_table: marts.fct_industry_monthly
   value_expression: MAX(active_estimate)

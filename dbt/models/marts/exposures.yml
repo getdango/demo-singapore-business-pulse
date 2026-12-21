@@ -52,6 +52,5 @@ exposures:
   - ref('fct_industry_monthly')
   - ref('fct_register_changes')
   - ref('fct_stress')
-  - ref('fct_strike_offs')
   - ref('fct_survival')
   - ref('fct_survival_by_age')

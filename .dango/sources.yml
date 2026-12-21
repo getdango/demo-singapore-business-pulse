@@ -73,10 +73,3 @@ sources:
             params: {resource_id: d_862c74b13138382b9f0c50c68d436b95}
             data_selector: result.records
             paginator: {type: offset, limit: 5000, total_path: result.total}
-  - name: gazette
-    type: dlt_native
-    enabled: true
-    description: Strike-off dates for companies and LLPs from ACRA's Final Gazette PDFs, 2020 onward
-    dlt_native:
-      source_module: gazette
-      source_function: gazette

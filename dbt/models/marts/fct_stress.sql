@@ -3,7 +3,7 @@
 -- Companies only. Most sole proprietors don't file annually, and over half of LLPs have an old
 -- unfiled date, so including them would swamp the figures.
 --
--- Late filing comes before strike-off for single companies, but the method tests didn't show
+-- Companies that file late are more likely to close, but the method tests didn't show
 -- that it predicts which industries will lose businesses. Read it as strain now.
 -- Late filing is seasonal: compare with the same month a year earlier.
 

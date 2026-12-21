@@ -53,17 +53,12 @@ periods as (
 
     union all
 
-    select 5, 'month', 25, date_trunc('month', max(struck_off_date))::date, null
-    from {{ ref('stg_gazette__struck_off') }}
-
-    union all
-
-    select 6, 'quarter', 50, make_date(left(max(quarter), 4)::int, 3 * right(max(quarter), 1)::int - 2, 1), null
+    select 5, 'quarter', 50, make_date(left(max(quarter), 4)::int, 3 * right(max(quarter), 1)::int - 2, 1), null
     from {{ ref('stg_ura__commercial_rental_index') }}
 
     union all
 
-    select 7, 'quarter', 115, make_date(left(min(quarter), 4)::int, 3 * right(min(quarter), 1)::int - 2, 1), null
+    select 6, 'quarter', 115, make_date(left(min(quarter), 4)::int, 3 * right(min(quarter), 1)::int - 2, 1), null
     from mom
 
 )
@@ -75,18 +70,16 @@ select
         when 2 then 'SingStat openings and closures'
         when 3 then 'SingStat retail and F&B sales'
         when 4 then 'SingStat output, profits and labour costs'
-        when 5 then 'Government Gazette strike-off notices'
-        when 6 then 'URA commercial rents'
-        when 7 then 'MOM job vacancies and job cuts'
+        when 5 then 'URA commercial rents'
+        when 6 then 'MOM job vacancies and job cuts'
     end as source,
     case position
         when 1 then 'Number of businesses, survival, late filings'
         when 2 then 'Openings and closures by industry'
         when 3 then 'Demand in retail and F&B'
         when 4 then 'Conditions by sector'
-        when 5 then 'Exact strike-off dates'
-        when 6 then 'Rent'
-        when 7 then 'Hiring and job losses'
+        when 5 then 'Rent'
+        when 6 then 'Hiring and job losses'
     end as used_for,
     case frequency
         when 'quarter' then 'Q' || quarter(last_period) || ' ' || year(last_period)

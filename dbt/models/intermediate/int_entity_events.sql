@@ -2,7 +2,6 @@
 --
 -- date_source says how we know the date:
 --   register  ACRA's registration date
---   gazette   the exact strike-off date, for companies and LLPs since 2020
 --   snapshot  seen by comparing two monthly releases, so only the month is known
 --
 -- Closures found only in the first release have no date, so they are not events.
@@ -23,13 +22,6 @@ opened as (
         cast(null as varchar) as from_value,
         ssic_code as to_value
     from entities
-
-),
-
-struck_off as (
-
-    select uen, 'closed', struck_off_date, 'gazette', null, 'struck off'
-    from {{ ref('stg_gazette__struck_off') }}
 
 ),
 
@@ -79,16 +71,6 @@ status_changes as (
     from steps
     where steps.step > 1
         and steps.status_group is distinct from steps.old_group
-        -- The gazette has the exact date of a strike-off, so don't count it twice.
-        and not (
-            steps.status_group = 'closed'
-            and exists (
-                select 1
-                from {{ ref('stg_gazette__struck_off') }} as gazette
-                where gazette.uen = steps.uen
-                    and gazette.struck_off_date between steps.seen_on - interval 100 day and steps.seen_on
-            )
-        )
 
 ),
 
@@ -103,8 +85,6 @@ industry_changes as (
 events as (
 
     select * from opened
-    union all
-    select * from struck_off
     union all
     select * from status_changes
     union all

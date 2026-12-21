@@ -103,7 +103,7 @@ dango deploy --domain your.address.example     # choose "own server" when asked
 dango remote push --yes                        # also installs the Python packages this project adds
 
 # About 30 minutes in all. Each ends with an error the first time, as above
-for source in mom ura singstat gazette acra; do dango remote sync $source --wait; done
+for source in mom ura singstat acra; do dango remote sync $source --wait; done
 ```
 
 Next, log in to the server as root and build everything once:
@@ -132,7 +132,6 @@ Backups stop the site for a few minutes at 02:00 in the server's own time zone. 
 | --- | --- | --- |
 | ACRA business register | Daily | Monthly, mid-month |
 | SingStat | Daily | Monthly and quarterly |
-| Government Gazette strike-offs | Mondays | Through the month |
 | MOM and URA | Mondays | Quarterly |
 | Is any source late? | Daily | `scripts/check_data_age.py` fails if one is |
 
@@ -161,7 +160,7 @@ We spent our time on the questions and the data. Dango ran everything around the
 | | Dango did | We wrote |
 | --- | --- | --- |
 | **Setup** | Set up and started the database, dbt, Metabase, logins and web pages with one command | Settings, and three commands to load this project |
-| **Loading** | Ran each load, remembered where it got to, and swapped new data in only when complete | Sources for ACRA, SingStat and the Gazette, whose formats don't suit a ready-made connector. MOM and URA needed settings only |
+| **Loading** | Ran each load, remembered where it got to, and swapped new data in only when complete | Sources for ACRA and SingStat, whose formats don't suit a ready-made connector. MOM and URA needed settings only |
 | **Models** | Rebuilt and tested only what depends on the new data, in the right order | The models and the decisions in them, in standard dbt |
 | **Running** | Schedules, retries, catch-up after downtime and a history of every run | Five schedules and a late-source check |
 | **Looking** | Served dashboards and notebooks behind one login, and refreshed Metabase after each build | The dashboards, and a script that loads them from files |
@@ -195,8 +194,7 @@ We tried each of these on a copy of the project.
 Public data from ACRA, the Singapore Department of Statistics, the Ministry of Manpower and the Urban Redevelopment Authority, mostly
 through [data.gov.sg](https://data.gov.sg). This project isn't affiliated with any of them.
 
-[DATA_SOURCES.md](DATA_SOURCES.md) lists every dataset and its licence. ACRA's Gazette notices
-aren't open data, so check their terms before reusing them.
+[DATA_SOURCES.md](DATA_SOURCES.md) lists every dataset and its licence.
 
 ## Licence
 

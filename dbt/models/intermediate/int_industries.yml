@@ -68,18 +68,11 @@ models:
   - name: filing_due_on
     description: When the next annual filing is due. Empty for entities that don't
       file.
-  - name: struck_off_on
-    description: Date struck off, from the gazette. Only for companies and LLPs struck
-      off since 2020 and still closed.
-  - name: strike_off_section
-    description: 'Legal section of the strike-off, from February 2026. 344: ACRA struck
-      the company off. 344A: it applied.'
   - name: data_month
     description: First day of the last month the register covers in full.
 - name: int_entity_events
   description: What happened to each entity and when, one row per event. Other than
-    openings and gazetted strike-offs, events are only seen from the second monthly
-    release on.
+    openings, events are only seen from the second monthly release on.
   columns:
   - name: uen
     description: Unique Entity Number, ACRA's identifier for the business.
@@ -106,14 +99,12 @@ models:
   - name: event_month
     description: First day of the month of the event.
   - name: date_source
-    description: 'How the date is known: register, gazette (exact) or snapshot (month
-      only).'
+    description: 'How the date is known: register (exact) or snapshot (month only).'
     data_tests:
     - accepted_values:
         arguments:
           values:
           - register
-          - gazette
           - snapshot
   - name: from_value
     description: The status group or SSIC code before a change.
@@ -211,8 +202,8 @@ models:
     description: True from December 2024 to June 2025, when ACRA paused and then caught
       up on removing dormant businesses.
   - name: closures_burst
-    description: True for a month when ACRA struck off thousands of companies in one
-      go, such as March 2026.
+    description: True for a month when closures jumped because of a clean-up by ACRA,
+      such as March 2026.
 - name: int_code_month
   description: New businesses by five-digit industry code and month since 2020, with
     the same month a year earlier. Counted from ACRA's register under each business's

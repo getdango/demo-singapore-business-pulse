@@ -39,8 +39,8 @@ models:
     description: True for the months when ACRA paused its clean-up of dormant businesses
       and then caught up. Don't read trends from these closures.
   - name: closures_burst
-    description: True for a month when ACRA struck off thousands of companies in one
-      go. Left out of comparisons.
+    description: True for a month when closures jumped because of a clean-up by ACRA.
+      Left out of comparisons.
   - name: openings_12m
     description: Openings in the 12 months to this one.
   - name: openings_12m_before
@@ -419,37 +419,6 @@ models:
     description: The same a year earlier.
   - name: change
     description: Change between the two, as a share. Percentage points for job vacancies.
-- name: fct_strike_offs
-  description: Companies struck off each month since February 2026, split by whether
-    ACRA or the company started it.
-  data_tests:
-  - one_row_per:
-      arguments:
-        columns:
-        - month
-        - industry_id
-  columns:
-  - name: month
-    description: Month of the strike-off.
-    data_tests:
-    - not_null
-  - name: industry_id
-    description: Our industry ID, from the industries seed.
-    data_tests:
-    - not_null
-    - *id001
-  - name: level
-    description: economy, sector or industry.
-  - name: industry
-    description: Plain name of the industry.
-  - name: by_acra
-    description: Struck off by ACRA (section 344). These come in bursts.
-    data_tests:
-    - not_null
-  - name: by_company
-    description: Struck off because the company applied (section 344A).
-    data_tests:
-    - not_null
 - name: fct_shared_addresses
   description: New businesses registered at shared office addresses, over 12 months.
     A shared address is a postal code with 1,000 or more live businesses.
@@ -661,11 +630,9 @@ models:
     description: New businesses registered in the month.
     data_tests:
     - not_null
-  - name: struck_off
-    description: Companies and LLPs struck off, from the Gazette.
-  - name: closed_other
-    description: Businesses that closed in other ways, seen by comparing releases.
-      Blank for the first one.
+  - name: closed
+    description: Businesses that closed, seen by comparing releases. Blank for the
+      first one.
   - name: started_closing
     description: Businesses that started being closed. Blank for the first release.
   - name: returned

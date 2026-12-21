@@ -66,8 +66,8 @@ vars:
   # ACRA paused its clean-up of dormant businesses, then caught up in bursts.
   closures_distorted_from: '2024-12-01'
   closures_distorted_to: '2025-06-01'
-  # Single months with a clean-up: ACRA struck off about 5,200 companies itself in March 2026, against
-  # 136 in April. Left out of comparisons. Add a month here if fct_strike_offs shows another one.
+  # Single months with a clean-up: closures were about 9,500 in March 2026, against 3,900 to 5,900 in every
+  # other month this year. Left out of comparisons. Add a month here if closures jump like that again.
   closure_bursts: ['2026-03-01']
   # New businesses began using the SSIC 2025 industry codes. Some codes are new, and some firms now
   # pick a different one, so a jump in openings from this month may only be a change of label.

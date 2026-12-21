@@ -18,7 +18,7 @@ Four tests on past data, run before building any dashboard.
 1. Does crowding lead to more closures later?
 2. Would simple trend rules have caught events we know happened?
 3. Do our opening counts match SingStat's, industry by industry?
-4. Do late filings come before a company is struck off?
+4. Are companies that file late more likely to close?
 
 **Verdict (data to November 2026)**
 
@@ -357,15 +357,10 @@ def late_filings(Path, conn, mo):
     mo.stop(not files, mo.md("## 4. Late filings\n\nNeeds the January 2021 ACRA file in `raw-archive/`, which isn't in the repo."))
     late = conn.execute(
         f"""
-        with struck as (
-            select uen, min(struck_off_date) as struck_off from staging.stg_gazette__struck_off
-            where struck_off_date >= date '2021-01-15' group by uen
-        ),
-        companies as (
-            select old.uen, cast(old.account_due_date as date) as due, struck.struck_off, current.status_group, current.sector_id,
+        with companies as (
+            select current.status_group, cast(old.account_due_date as date) as due,
                 date_diff('month', cast(old.account_due_date as date), date '2021-01-01') as months_late
             from read_csv('{files[0]}', all_varchar = true) as old
-            left join struck using (uen)
             left join intermediate.int_entities_current as current using (uen)
             where old.entity_type_description = 'Local Company' and old.entity_status_description = 'Live Company'
                 and old.account_due_date <> 'na'
@@ -374,10 +369,8 @@ def late_filings(Path, conn, mo):
             case when due >= date '2021-01-01' then '1. On time' when months_late <= 3 then '2. Up to 3 months late'
                 when months_late < 12 then '3. 3 to 12 months late' else '4. Over 12 months late' end as "January 2021",
             count(*) as companies,
-            round(100 * avg(coalesce(struck_off < date '2022-01-15', false)::int), 1) as "% struck off in 1 year",
-            round(100 * avg(coalesce(struck_off < date '2023-01-15', false)::int), 1) as "% in 2 years",
-            round(100 * avg(coalesce(struck_off < date '2026-01-15', false)::int), 1) as "% in 5 years",
-            round(100 * avg((status_group <> 'live')::int), 1) as "% no longer live now"
+            round(100 * avg((status_group = 'closed')::int), 1) as "% closed now",
+            round(100 * avg((status_group <> 'live')::int), 1) as "% closed or closing now"
         from companies group by 1 order by 1
         """
     ).fetchdf()
@@ -385,19 +378,19 @@ def late_filings(Path, conn, mo):
         [
             mo.md(
                 """
-## 4. Do late filings come before strike-off?
+## 4. Are companies that file late more likely to close?
 
-Every live company with a name starting with "A" in January 2021, followed through the gazette.
+Every live company with a name starting with "A" in January 2021, looked up on ACRA's latest register.
 """
             ),
             mo.ui.table(late, selection=None),
             mo.md(
                 """
-**Yes.** The later the filing, the more likely the company was struck off. Part of this is by design, since ACRA strikes
-off companies that stop filing.
+**Yes.** The later the filing, the more likely the company has closed since. Part of this is by design, since ACRA strikes
+off companies that stop filing. The register shows whether a company has closed, but not when.
 
 **It doesn't yet work for whole industries.** In these files, industries with more late filers in January 2021 were only
-slightly more likely to lose companies over the next two years (correlation about 0.2), from one letter of the alphabet
+somewhat more likely to have lost companies since (correlation about 0.3), from one letter of the alphabet
 and one moment during COVID. So show late filings as a sign of stress now, not a forecast.
 """
             ),

@@ -107,23 +107,3 @@ having sum(started) filter (level = 'economy' and entity_type_group = 'all types
         <> sum(still_open) filter (level = 'industry' and entity_type_group <> 'all types')
 
 {% endtest %}
-
-
-{# Fails if more than `most` rows have a value. For problems that should stay rare. #}
-{% test at_most(model, column_name, most) %}
-
-select count({{ column_name }}) as found
-from {{ model }}
-having count({{ column_name }}) > {{ most }}
-
-{% endtest %}
-
-
-{# The Gazette prints how many entities each notice lists. Warn if we read a very different number. #}
-{% test counts_match_notice(model, max_difference=0.1) %}
-
-select *
-from {{ model }}
-where problem is null and abs(entity_count - printed_count) > greatest(3, {{ max_difference }} * printed_count)
-
-{% endtest %}

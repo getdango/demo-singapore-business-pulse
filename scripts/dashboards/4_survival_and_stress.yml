@@ -68,7 +68,7 @@ cards:
         '["name","After 5 years"]': {number_style: percent, decimals: 0}
 
   - title: Does the type of business explain it?
-    place: [0, 12, 12, 9]
+    place: [0, 12, 24, 9]
     display: line
     note: Share of businesses in the chosen industry still open, by business type. Sole proprietors and partnerships usually close sooner than companies, so an industry's overall figure partly reflects its mix. Years with fewer than 50 starts are left out.
     sql: |
@@ -93,29 +93,10 @@ cards:
         Companies: {color: '#257de0', line.missing: none}
         Sole proprietors and partnerships: {color: '#f47230', line.missing: none}
 
-  - title: Who closes companies, ACRA or the owners?
-    place: [12, 12, 12, 9]
-    display: bar
-    note: Companies in the chosen industry struck off each month. ACRA strikes off companies in bursts, so a jump can be a clean-up rather than businesses failing. The Gazette has only given the reason since February 2026.
-    sql: |
-      select month as "Month", by_company as "The company applied", by_acra as "ACRA struck it off"
-      from marts.fct_strike_offs
-      where industry = {{industry}}
-      order by month
-    settings:
-      graph.dimensions: [Month]
-      graph.metrics: [The company applied, ACRA struck it off]
-      graph.x_axis.labels_enabled: false
-      graph.y_axis.labels_enabled: false
-      stackable.stack_type: stacked
-      series_settings:
-        The company applied: {color: '#257de0'}
-        ACRA struck it off: {color: '#f47230'}
-
   - title: Which sectors have the most companies filing late?
     place: [0, 21, 10, 12]
     display: table
-    note: Share of live companies whose annual filing was due and hasn't been made, and the part of it at least a year overdue. Late filing often comes before a company is struck off, but it hasn't been shown to predict which industries will struggle.
+    note: Share of live companies whose annual filing was due and hasn't been made, and the part of it at least a year overdue. Companies that file late are more likely to close later, but it hasn't been shown to predict which industries will struggle.
     sql: |
       select
           industry as "Sector",
@@ -192,8 +173,8 @@ cards:
     note: Counts for the latest month. The last four columns come from comparing two monthly releases. ACRA publishes no history, so they start with the second release saved, for December 2026. Joined means a business switched into the sector from another.
     sql: |
       select
-          industry as "Sector", registered as "Registered", struck_off as "Struck off",
-          coalesce(closed_other::varchar, 'from Dec 2026') as "Other closures",
+          industry as "Sector", registered as "Registered",
+          coalesce(closed::varchar, 'from Dec 2026') as "Closed",
           coalesce(started_closing::varchar, 'from Dec 2026') as "Started closing",
           coalesce(returned::varchar, 'from Dec 2026') as "Back to live",
           case when level = 'economy' then '' else coalesce(joined::varchar, 'from Dec 2026') end as "Joined"
@@ -201,7 +182,7 @@ cards:
       where is_latest and level in ('economy', 'sector')
       order by level = 'economy' desc, registered desc
     settings:
-      table.column_widths: [160, 85, 85, 100, 95, 90, 85]
+      table.column_widths: [170, 100, 100, 110, 110, 100]
 
   - title: Do our counts match the official ones?
     place: [0, 55, 24, 7]
