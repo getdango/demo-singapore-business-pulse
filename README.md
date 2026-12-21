@@ -21,6 +21,8 @@ Figures to November 2026. The dashboards have the rest, and refresh themselves.
 - **Not every jump is real.** New industry codes arrived in May 2026. Three of this month's 21 flags on openings may only be
   businesses choosing a different label, and they are marked.
 
+![The first dashboard: a short summary, key numbers, and a table of sectors coloured orange for harder and blue for easier](docs/images/this-month.jpg)
+
 ## Where to look
 
 With Dango running, everything is at http://localhost:8810. Start with the first dashboard and follow the links.
@@ -34,6 +36,10 @@ With Dango running, everything is at http://localhost:8810. Start with the first
 | `restaurants` notebook | The restaurant story, with assumptions you can change |
 | `label_changes` notebook | Why some jumps are marked as a change of label |
 | `method_tests` notebook | Whether the method works on past data |
+
+| One industry | Survival and stress |
+| --- | --- |
+| ![Food and beverage compared with the whole economy, with what to check](docs/images/one-industry.jpg) | ![Share of businesses still open by the year they started](docs/images/survival-and-stress.jpg) |
 
 The written insights and advice are built by the models from the latest figures, so they change with the data. Tests check that every
 number in them matches the tables.
