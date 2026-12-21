@@ -82,14 +82,49 @@ Then open http://localhost:8810.
 The first `dango sync` stops at the models that need the code lists in `dbt/seeds/`. The data is loaded by then, and `dango run` finishes
 the job. Later syncs need nothing extra.
 
-These steps were tested from a fresh clone on a Mac, and gave the same figures. Linux, Windows and deploying to a server haven't been
-tried yet.
+These steps were tested from a fresh clone on a Mac, and gave the same figures. A server running Ubuntu also gave the same figures.
+Windows hasn't been tried.
 
 - **Ports:** if one is taken, change it in both `.dango/project.yml` and `docker-compose.yml`.
 - **Schedules:** data.gov.sg limits how fast you can download without a key. Put a free one in `.env` as `DATA_GOV_SG_API_KEY` before
   relying on the schedules.
 - **History:** ACRA publishes only its latest register. Month-to-month changes and late filing history start with the first month you load.
 - **Dashboards:** after changing a dashboard file, run the loader again. Changes made in Metabase are overwritten.
+
+## Deploying it
+
+Follow Dango's guide to [using your own server](https://docs.getdango.dev/deployment/byos). It needs Ubuntu, 8 GB of memory and a web
+address. This part covers only what is particular to this project.
+
+First put a free [data.gov.sg key](https://data.gov.sg) in `.env` as `DATA_GOV_SG_API_KEY`, and commit your changes. Then:
+
+```bash
+dango deploy --domain your.address.example     # choose "own server" when asked
+dango remote push --yes                        # also installs the Python packages this project adds
+
+# About 30 minutes in all. Each ends with an error the first time, as above
+for source in mom ura singstat gazette acra; do dango remote sync $source --wait; done
+```
+
+Next, log in to the server as root and build everything once:
+
+```bash
+cd /srv/dango/project
+sudo -u dango -H /srv/dango/venv/bin/dango run
+sudo -u dango -H /srv/dango/venv/bin/python scripts/load_dashboards.py
+```
+
+From then on the schedules keep it up to date. To change something, commit it and run `dango remote push`. If you changed a dashboard
+file, run the loader on the server again.
+
+**Backups:** `dango remote backup enable` makes one a day, but keeps only the newest, on the same server. ACRA's month-to-month changes
+can't be downloaded again, so save a copy elsewhere after each monthly release:
+
+```bash
+dango remote backup download --from-server -o backups/server.tar.gz
+```
+
+Backups stop the site for a few minutes at 02:00 in the server's own time zone. Set that to UTC, so they don't meet a scheduled load.
 
 ## When it updates
 
