@@ -29,6 +29,10 @@ models:
     staging:
       +materialized: table
       +schema: staging
+      # The log of ACRA checks isn't used in any figure. Dango writes a staging model for every raw
+      # table, so it is switched off here rather than deleted.
+      stg_acra__checks:
+        +enabled: false
 
     # Intermediate models (reusable business logic)
     intermediate:

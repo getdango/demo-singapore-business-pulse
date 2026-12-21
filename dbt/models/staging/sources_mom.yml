@@ -26,29 +26,6 @@ sources:
     schema: raw_mom
 
     tables:
-      - name: job_vacancies
-        description: 'Job vacancies by industry and occupation each quarter, from the Ministry of Manpower.'
-        columns:
-          - name: _id
-            description: 'Row number on data.gov.sg.'
-            tests:
-              - not_null
-          - name: quarter
-            description: 'Quarter, as YYYY-Qn.'
-          - name: industry
-            description: 'MOM''s industry name. Parents and children are mixed.'
-          - name: occupation
-            description: 'Occupation group.'
-          - name: job_vacancy
-            description: 'Number of vacancies. A dash means withheld.'
-          - name: _dlt_load_id
-            description: 'Added by the loader: which load the row came from.'
-            tests:
-              - not_null
-          - name: _dlt_id
-            description: 'Added by the loader: unique row ID.'
-            tests:
-              - not_null
       - name: job_vacancy_rates
         description: 'Job vacancy rate by industry each quarter, from the Ministry of Manpower.'
         columns:

@@ -39,14 +39,6 @@ sources:
       endpoints:
         # dlt's own endpoint format. The wizard's paging options don't work here:
         # data.gov.sg nests its total and offers a "next" link even after the last page.
-        - name: job_vacancies
-          write_disposition: replace
-          primary_key: _id
-          endpoint:
-            path: datastore_search
-            params: {resource_id: d_d3f02543c4d0dd197c56637eefc32624}
-            data_selector: result.records
-            paginator: {type: offset, limit: 5000, total_path: result.total}
         - name: job_vacancy_rates
           write_disposition: replace
           primary_key: _id

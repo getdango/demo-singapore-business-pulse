@@ -7,7 +7,7 @@ again before reusing anything, because they can change.
 | --- | --- | --- | --- |
 | Accounting and Corporate Regulatory Authority (ACRA) | Information on Corporate Entities, 27 files | [data.gov.sg collection](https://data.gov.sg/collections/2/view) | Open Data Licence |
 | Singapore Department of Statistics (SingStat) | Openings and closures, sales, receipts, operating surplus, GDP and labour cost | data.gov.sg, datasets below | Open Data Licence |
-| Ministry of Manpower (MOM) | Job vacancies, vacancy rates and retrenchments | data.gov.sg, datasets below | Open Data Licence |
+| Ministry of Manpower (MOM) | Job vacancy rates and retrenchments | data.gov.sg, datasets below | Open Data Licence |
 | Urban Redevelopment Authority (URA) | Commercial rental index | data.gov.sg, dataset below | Open Data Licence |
 | SingStat | SSIC 2025 code list, in `dbt/seeds/ssic_codes.csv` | [SingStat](https://www.singstat.gov.sg/standard-classifications/national-classifications/singapore-standard-industrial-classification-ssic) | [SingStat's terms](https://www.singstat.gov.sg/terms-of-use): credit the source and reproduce accurately |
 | ACRA | Final Gazette strike-off notices (PDFs) | [ACRA's website](https://www.acra.gov.sg/resources/gazettes/final-gazette/) | **[ACRA's website terms](https://www.acra.gov.sg/terms-of-use/). See below** |
@@ -43,6 +43,6 @@ redistribution. In return:
 | Gross operating surplus | SingStat | `d_a33b7cc6c3c5e7269dd5174010c8cf0f` |
 | GDP, chained dollars | SingStat | `d_87a41037716428a042305df9b948ece2` |
 | Unit labour cost | SingStat | `d_f9fc9b5420d96bcab45bc31eeb8ae3c3` |
-| Job vacancies, vacancy rates | MOM | `d_d3f02543c4d0dd197c56637eefc32624`, `d_fe705c7af162331d36cc31193f8f50c9` |
+| Job vacancy rates | MOM | `d_fe705c7af162331d36cc31193f8f50c9` |
 | Retrenched employees | MOM | `d_61d92d31ca400be135190614277da825` |
 | Commercial rental index | URA | `d_862c74b13138382b9f0c50c68d436b95` |

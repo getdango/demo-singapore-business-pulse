@@ -21,37 +21,6 @@
 
 version: 2
 models:
-- name: stg_mom__job_vacancies
-  description: 'Job vacancies by industry and occupation each quarter, from the Ministry of Manpower.'
-  columns:
-  - name: _id
-    description: 'Row number on data.gov.sg.'
-    tests:
-    - not_null
-  - name: quarter
-    description: 'Quarter, as YYYY-Qn.'
-    tests:
-    - not_null:
-        config:
-          severity: warn
-  - name: industry
-    description: 'MOM''s industry name. Parents and children are mixed.'
-    tests:
-    - not_null:
-        config:
-          severity: warn
-  - name: occupation
-    description: 'Occupation group.'
-    tests:
-    - not_null:
-        config:
-          severity: warn
-  - name: job_vacancy
-    description: 'Number of vacancies. A dash means withheld.'
-    tests:
-    - not_null:
-        config:
-          severity: warn
 - name: stg_mom__job_vacancy_rates
   description: 'Job vacancy rate by industry each quarter, from the Ministry of Manpower.'
   columns:

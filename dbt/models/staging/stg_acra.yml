@@ -21,33 +21,6 @@
 
 version: 2
 models:
-- name: stg_acra__checks
-  description: 'One row each time Dango checked ACRA''s files, including checks that found nothing new.'
-  columns:
-  - name: checked_at
-    description: 'When the check ran.'
-    tests:
-    - not_null:
-        config:
-          severity: warn
-  - name: result
-    description: 'What it found, such as loaded or unchanged.'
-    tests:
-    - not_null:
-        config:
-          severity: warn
-  - name: file_count
-    description: 'Files found.'
-    tests:
-    - not_null:
-        config:
-          severity: warn
-  - name: published_at
-    description: 'Latest publication time among the files.'
-    tests:
-    - not_null:
-        config:
-          severity: warn
 - name: stg_acra__entities
   description: 'ACRA''s public register: every business entity, one row each, as of the latest month. Replaced each month.'
   columns:
