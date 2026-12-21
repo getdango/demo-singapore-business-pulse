@@ -77,7 +77,7 @@ pip install getdango==1.0.15 -r requirements.txt
 dango migrate run
 dango auth add-user you@example.com --role admin --password
 
-dango sync                           # 15 to 20 minutes. Ends with an error, see below
+dango sync                           # 10 to 15 minutes. Ends with an error, see below
 dango run                            # loads the code lists and builds everything
 dango start
 python scripts/load_dashboards.py
@@ -108,7 +108,7 @@ First put a free [data.gov.sg key](https://data.gov.sg) in `.env` as `DATA_GOV_S
 dango deploy --domain your.address.example     # choose "own server" when asked
 dango remote push --yes                        # also installs the Python packages this project adds
 
-# About 30 minutes in all. Each ends with an error the first time, as above
+# About 15 minutes in all. Each ends with an error the first time, as above
 for source in mom ura singstat acra; do dango remote sync $source --wait; done
 ```
 
